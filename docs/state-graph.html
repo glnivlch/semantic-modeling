@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Граф состояний</title>
+<meta name="description" content="Интерактивный граф устройств, связей и истории состояний.">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f5f1;
+  --surface: #fdfcf9;
+  --wash: #eeece6;
+  --line: #d9d6cd;
+  --ink: #25251f;
+  --muted: #646158;
+  --red: #bd263a;
+  --red-wash: #fff0f0;
+  --green: #285e47;
+  --green-wash: #e6f1e8;
+  --recent: #71654e;
+  --old: #96948c;
+  --ui: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Cascadia Code', Consolas, monospace;
+  font: 14px/1.4 var(--ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button, select { border: 1px solid var(--line); background: var(--surface); border-radius: 5px; padding: 5px 9px; }
+button { transition: background-color 140ms, border-color 140ms; }
+button:hover, select:hover { border-color: #a8a397; background: var(--wash); }
+button:active { translate: 0 1px; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.shell { max-width: 1560px; margin: auto; padding: 12px clamp(12px, 2vw, 30px); display: grid; gap: 10px; }
+.top, .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top { min-height: 39px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(23px, 2.4vw, 33px); font-weight: 700; line-height: 1.08; letter-spacing: -.045em; }
+h2 { font-weight: 660; font-size: 14px; letter-spacing: -.01em; }
+h3 { font-weight: 650; font-size: 14px; }
+.top button, .head select { font-size: 12px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .39fr); gap: 10px; min-height: 0; }
+.stack { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, .52fr); gap: 10px; min-width: 0; min-height: 0; }
+.panel { border: 1px solid var(--line); border-radius: 9px; min-width: 0; min-height: 0; background: var(--surface); overflow: hidden; }
+.head { padding: 7px 12px; min-height: 39px; border-bottom: 1px solid var(--line); }
+.meta, .head label { font-size: 11.5px; color: var(--muted); }
+.head select { padding: 2px 6px; margin-left: 3px; }
+.graph-panel, .history-panel, .detail-panel { display: flex; flex-direction: column; }
+.scroll { flex: 1 1 auto; min-height: 0; overflow: auto; display: grid; place-items: center; background: var(--surface); }
+svg { display: block; width: 100%; height: 100%; min-height: 0; }
+.dot { fill: #dedad1; }
+.node, .edge, .bridge-hit { cursor: pointer; outline: none; }
+.node .body { fill: #fffefa; stroke: #bdb9ae; stroke-width: 1.3; }
+.node.group .body { fill: #efede7; stroke: #aaa495; }
+.node.source .body { fill: #eef4ee; stroke: #9aafa1; }
+.node text, .node .badge, .node .state-dot, .edge text { pointer-events: none; }
+.node .name { fill: var(--ink); font-size: 13px; font-weight: 660; }
+.node .value { fill: var(--muted); font-size: 11.5px; font-weight: 650; }
+.node .badge { fill: #ece9e1; }
+.node .reading { fill: #302e27; font: 650 13px var(--mono); }
+.node .badge.on { fill: var(--green-wash); }
+.node .reading.on, .node .state-dot.on { fill: var(--green); }
+.node .state-dot { fill: #827d71; }
+.node.active .body, .node.selected .body { stroke: var(--red); stroke-width: 2.25; }
+.node.active .body { fill: var(--red-wash); }
+.node:hover .body, .node:focus-visible .body { stroke: var(--red); stroke-width: 2.5; }
+.edge .visible { fill: none; stroke: var(--recent); stroke-linecap: round; }
+.edge .hit { fill: none; stroke: transparent; stroke-width: 15; }
+.edge.membership .visible { stroke: #8f8c83; stroke-dasharray: 3 5; }
+.edge.aged .visible { stroke: var(--old); }
+.edge.future .visible { stroke: #a7a299; stroke-dasharray: 3 6; }
+.edge.active .visible, .edge.selected .visible, .edge:hover .visible, .edge:focus-visible .visible { stroke: var(--red); }
+.edge.selected .visible { stroke-width: 4; }
+.edge .role { font-size: 10.5px; font-weight: 700; fill: var(--red); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 6px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 15px; border-top: 2px solid var(--recent); }
+.legend .belongs { border-top: 2px dashed #8f8c83; }
+.legend .dated { border-color: var(--old); }
+.legend .focus { border-color: var(--red); }
+.control-panel .head { min-height: 33px; padding-block: 4px; }
+.actions { display: grid; grid-template-columns: 4fr 3fr; padding: 7px 12px 8px; gap: 12px; }
+.controls { min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; align-content: start; }
+.controls + .controls { grid-template-columns: repeat(3, minmax(0,1fr)); border-left: 1px solid var(--line); padding-left: 12px; }
+.control { min-width: 0; display: grid; grid-template-rows: auto auto; gap: 3px; }
+.control > span { font-size: 11.5px; font-weight: 600; }
+.btns { display: flex; gap: 3px; }
+.btns button { min-width: 29px; min-height: 27px; font-size: 11.5px; padding: 2px 7px; }
+.btns button[data-current=true] { background: var(--green-wash); border-color: #9ab6a2; color: var(--green); font-weight: 700; }
+.status { margin-left: auto; color: var(--muted); min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 11px var(--mono); }
+.status:empty { display: none; }
+.history, .details { min-height: 0; flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.tabs { display: flex; gap: 3px; }
+.tabs button { border-color: transparent; padding: 3px 5px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.tabs button[aria-pressed=true] { border-color: var(--line); background: var(--wash); color: var(--ink); font-weight: 650; }
+.entry + .entry { border-top: 1px solid var(--line); }
+.entry > button { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 2px 7px; width: 100%; border: 0; border-radius: 0; text-align: left; padding: 7px 11px; }
+.entry > button:focus-visible { outline-offset: -2px; }
+.entry.open > button { background: var(--wash); }
+.entry .kind, .entry time { color: var(--muted); font-size: 10.5px; }
+.entry .kind { font-weight: 650; }
+.entry .label { grid-column: 1/-1; font-size: 12.5px; line-height: 1.3; text-wrap: pretty; }
+.entry .chevron { color: var(--muted); line-height: 1; }
+.entry.open .chevron { rotate: 180deg; color: var(--red); }
+.trace { border-left: 2px solid var(--red); padding: 7px 10px 9px; display: grid; gap: 8px; }
+.trace h3, .field dt { color: var(--muted); font-size: 10.5px; font-weight: 650; margin: 0 0 3px; }
+.trace code, .field code { font: 11.5px/1.45 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.trace-block p { font-size: 12px; }
+.step-list { margin: 0; padding: 0; display: grid; gap: 6px; list-style: none; }
+.step { padding: 5px 7px; background: #f1efe9; border-radius: 5px; min-width: 0; }
+.chips { display: flex; gap: 3px; flex-wrap: wrap; align-items: center; margin-bottom: 3px; }
+.chip { font-size: 10px; line-height: 1.25; font-weight: 650; color: #514c41; border: 1px solid #d9d3c6; border-radius: 3px; padding: 1px 4px; }
+.chip.role-tag { background: #e8e3d9; }
+.chip.ref-tag { font-family: var(--mono); }
+.step .route { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; font-size: 11px; font-weight: 650; }
+.route span { color: var(--muted); font-weight: 400; }
+.step code { display: block; margin-top: 2px; }
+.trace .answer { padding-top: 5px; border-top: 1px solid var(--line); }
+.details { padding: 9px 11px; font-size: 12px; }
+.fields { display: grid; gap: 7px; margin: 7px 0 0; }
+.field { min-width: 0; }
+.field dd { margin: 0; }
+.field .field-value { font-size: 14px; font-weight: 700; }
+.event-row { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin-top: 6px; padding: 6px 0 2px; }
+.event-row strong { display: block; font-size: 11.5px; margin: 1px 0 3px; }
+.event-row .step { display: block; }
+.event-row .step + .step { margin-top: 3px; }
+@media (min-width: 880px) and (min-height: 540px) {
+  .shell { height: 100dvh; grid-template-rows: auto minmax(0,1fr) auto; }
+}
+@media (min-width: 880px) and (max-width: 1100px) {
+  .node .name { font-size: 14px; }
+  .node .reading { font-size: 14px; }
+}
+@media (max-width: 879px) {
+  .layout { grid-template-columns: minmax(0,1fr); }
+  .stack { grid-template-rows: minmax(225px, 45dvh) minmax(105px, 28dvh); }
+  .control-panel { grid-row: 2; }
+  .scroll { display: block; }
+  svg { min-width: 620px; height: auto; }
+}
+@media (max-width: 620px) {
+  .actions { grid-template-columns: 1fr; gap: 6px; }
+  .controls + .controls { border: 0; padding-left: 0; }
+  .legend { gap: 3px 9px; }
+  .status { max-width: 45%; }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+<main class="shell">
+  <header class="top"><h1>Граф состояний</h1><button id="reset">Сбросить демо</button></header>
+  <div class="layout">
+      <section class="panel graph-panel" aria-labelledby="graph-title">
+        <div class="head"><h2 id="graph-title">Граф</h2><label>Состояние на <select id="snapshot"></select></label></div>
+        <div class="scroll"><svg id="graph" viewBox="0 0 920 479" role="group" aria-label="Граф связей телевизора, питания и чайника"></svg></div>
+        <div class="legend"><span><i class="belongs"></i>Принадлежность</span><span><i></i>Недавняя</span><span><i class="dated"></i>Стареющая</span><span><i class="focus"></i>В операции</span><span>Толщина — число событий</span></div>
+      </section>
+    <aside class="stack">
+      <section class="panel history-panel" aria-labelledby="history-title"><div class="head"><h2 id="history-title">История</h2><div class="tabs" id="filters" aria-label="Фильтр истории"></div></div><div class="history" id="history"></div></section>
+      <section class="panel detail-panel" aria-labelledby="details-title"><div class="head"><h2 id="details-title">Карточка сущности</h2><span class="meta" id="detail-kind"></span></div><div class="details" id="details" aria-live="polite"></div></section>
+    </aside>
+  </div>
+  <section class="panel control-panel" aria-labelledby="controls-title"><div class="head"><h2 id="controls-title">Управление</h2><div class="status" id="notice" role="status"></div><span class="meta" id="command-clock"></span></div><div class="actions" id="controls"></div></section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const clock = new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'});
+const day = new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',day:'numeric',month:'short'});
+const formatTime = time => `${day.format(time)}, ${clock.format(time)}`;
+const minute = 60000;
+const hours = 60 * minute;
+const time = (date,h,m=0) => Date.UTC(2026,10,date,h,m);
+const initialTime = time(18,8);
+const seededEnd = time(23,18,20);
+const initial = {panel:true,socket:true,tv:false,auto:false,volume:15,brightness:55,ks:true,kettle:false,water:'холодная'};
+const onOff = value => value ? 'ВКЛ' : 'ВЫКЛ';
+const valueOf = (key,value) => typeof value === 'boolean' ? onOff(value) : value;
+const nodes = {
+  tvGroup:{name:'Телевизор',x:32,y:198,w:127,type:'group'},
+  remote:{name:'Пульт',x:239,y:275,w:124,type:'source',note:'Источник команд'},
+  volume:{name:'Громкость',x:230,y:47,w:127,formula:'громкость + Δ, если ТВ = ВКЛ\nиначе прежнее значение'},
+  brightness:{name:'Яркость',x:411,y:35,w:127,formula:'яркость + Δ, если ТВ = ВКЛ\nиначе прежнее значение'},
+  auto:{name:'Автовключение',x:557,y:262,w:144,formula:'новое значение = команда, если ТВ = ВКЛ\nиначе прежнее значение'},
+  tv:{name:'ТВ вкл/выкл',x:561,y:144,w:136,formula:'ТВ′ = ¬ВЫКЛ_с_пульта ∧ питание ∧\n  (ВКЛ_с_пульта ∨ ТВ ∨\n    (питание_восстановилось ∧ автовключение))'},
+  socket:{name:'Розетка ТВ',x:755,y:144,w:133,formula:'питание = состояние щитка'},
+  panel:{name:'Щиток',x:755,y:35,w:133,type:'source',formula:'внешняя команда → ВКЛ / ВЫКЛ'},
+  kGroup:{name:'Чайник',x:443,y:344,w:141,type:'group'},
+  ks:{name:'Розетка кухни',x:232,y:409,w:137,type:'source',formula:'внешняя команда → ВКЛ / ВЫКЛ'},
+  kettle:{name:'Состояние чайника',x:432,y:409,w:163,formula:'розетка ВЫКЛ → ВЫКЛ\nесть питание → учитывать команду\nиначе прежнее значение'},
+  water:{name:'Температура воды',x:732,y:409,w:156,formula:'чайник ВКЛ → горячая\nчайник ВЫКЛ → холодная\nУчебная модель без времени нагрева и остывания.'}
+};
+const edges = {
+  mRemote:['tvGroup','remote',true], mVolume:['tvGroup','volume',true], mBrightness:['tvGroup','brightness',true],
+  mAuto:['tvGroup','auto',true], mTv:['tvGroup','tv',true], mKettle:['kGroup','kettle',true], mWater:['kGroup','water',true],
+  remoteVolume:['remote','volume'], remoteBrightness:['remote','brightness'], remoteAuto:['remote','auto'], remoteTv:['remote','tv'],
+  volumeTv:['volume','tv'], brightnessTv:['brightness','tv'], autoTv:['auto','tv'], tvSocket:['tv','socket'],
+  socketPanel:['socket','panel'], kettleSocket:['ks','kettle'], kettleWater:['kettle','water']
+};
+const titles = {
+  powerOn:'Нажали «Вкл.» на пульте', powerOff:'Нажали «Выкл.» на пульте', volumeUp:'Добавили громкость с пульта на 1', volumeDown:'Уменьшили громкость с пульта на 1',
+  brightUp:'Добавили яркость с пульта на 1',brightDown:'Уменьшили яркость с пульта на 1',autoOn:'Включили автовключение с пульта',autoOff:'Отключили автовключение с пульта',
+  panelOn:'Включили щиток',panelOff:'Выключили щиток',
+  ksOn:'Включили кухонную розетку',ksOff:'Выключили кухонную розетку',kOn:'Включили чайник',kOff:'Выключили чайник'
+};
+const ownEdges = {volume:'mVolume',brightness:'mBrightness',auto:'mAuto',tv:'mTv'};
+const storageKey = 'codex.state-graph.demonstration.v1';
+let state, records, refs, now, activeId, selection, viewTime, filter, commandCount, questionCount, userActions;
+const svg = byId('graph');
+function simulate(action, at) {
+  const before = {...state};
+  const steps = [];
+  const touched = new Set();
+  const vertices = new Set();
+  const results = [];
+  const use = (edge,role,detail) => {
+    steps.push({edge,role,detail});
+    touched.add(edge);
+    edges[edge].slice(0,2).forEach(key => vertices.add(key));
+  };
+  const set = (key,value) => {
+    vertices.add(key);
+    results.push({key,from:valueOf(key,state[key]),to:valueOf(key,value)});
+    state[key] = value;
+  };
+  function evalTv(event) {
+    const manual = event === 'powerOn' || event === 'powerOff';
+    if (manual) use('remoteTv','команда',event === 'powerOn' ? 'ВКЛ' : 'ВЫКЛ');
+    if (event === 'powerOff') return set('tv',false);
+    use('tvSocket','чтение',`питание = ${onOff(state.socket)}`);
+    if (!state.socket) return set('tv',false);
+    if (event === 'powerOn' || state.tv) return set('tv',true);
+    if (event === 'restored') {
+      use('autoTv','чтение',`автовключение = ${onOff(state.auto)}`);
+      return set('tv',state.auto);
+    }
+    set('tv',state.tv);
+  }
+  function setKettle(value) {
+    set('kettle',value);
+    if (before.kettle !== state.kettle) {
+      use('kettleWater','пересчёт',`чайник = ${onOff(state.kettle)}`);
+      set('water',state.kettle ? 'горячая' : 'холодная');
+    }
+  }
+  const adjust = {volumeUp:['volume',1],volumeDown:['volume',-1],brightUp:['brightness',1],brightDown:['brightness',-1]};
+  let formula = '';
+  if (adjust[action]) {
+    const [key,delta] = adjust[action];
+    const signed = delta > 0 ? '+1' : '−1';
+    use(key === 'volume' ? 'remoteVolume' : 'remoteBrightness','команда',`${signed} → ${nodes[key].name.toLowerCase()}`);
+    use(key === 'volume' ? 'volumeTv' : 'brightnessTv','чтение',`ТВ = ${onOff(state.tv)}`);
+    set(key,state[key] + (state.tv ? delta : 0));
+    formula = `${before[key]} + (${signed}, если ТВ = ВКЛ; иначе 0)`;
+  } else if (action === 'autoOn' || action === 'autoOff') {
+    const value = action === 'autoOn';
+    use('remoteAuto','команда',`автовключение ← ${onOff(value)}`);
+    use('autoTv','чтение',`ТВ = ${onOff(state.tv)}`);
+    formula = `автовключение′ = ТВ ? ${onOff(value)} : прежнее`;
+    set('auto',state.tv ? value : state.auto);
+    // A changed setting can reevaluate the TV, but no power-restored event was emitted.
+    if (before.auto !== state.auto) evalTv('settingChanged');
+  } else if (action === 'powerOn' || action === 'powerOff') {
+    formula = nodes.tv.formula;
+    evalTv(action);
+  } else if (['panelOn','panelOff'].includes(action)) {
+    const next = action.endsWith('On');
+    set('panel',next);
+    if (before.panel !== next) {
+      use('socketPanel','пересчёт',`питание розетки ← щиток · ${onOff(next)}`);
+      set('socket',next);
+      if (before.socket !== state.socket) {
+        use('tvSocket','триггер',`${onOff(before.socket)} → ${onOff(state.socket)}`);
+        evalTv(next ? 'restored' : 'lost');
+      }
+    }
+    formula = `розетка′ = щиток\n${nodes.tv.formula}`;
+  } else if (['ksOn','ksOff'].includes(action)) {
+    const next = action === 'ksOn';
+    set('ks',next);
+    if (before.ks !== next) {
+      use('kettleSocket','триггер',`розетка кухни · ${onOff(before.ks)} → ${onOff(next)}`);
+      setKettle(next ? state.kettle : false);
+    }
+    formula = 'розетка ВЫКЛ → чайник ВЫКЛ; вода следует за состоянием чайника';
+  } else if (['kOn','kOff'].includes(action)) {
+    use('kettleSocket','команда',action === 'kOn' ? 'запрос запуска чайника' : 'остановка чайника');
+    if (action === 'kOn') use('kettleSocket','чтение',`розетка кухни = ${onOff(state.ks)}`);
+    setKettle(action === 'kOn' && state.ks);
+    formula = 'чайник′ = команда ВКЛ ∧ питание; вода′ = чайник ? горячая : холодная';
+  }
+  const record = {id:`К${String(++commandCount).padStart(2,'0')}`,at,kind:'command',title:titles[action],steps,touched:[...touched],nodes:[...vertices],results,formula,before,after:{...state}};
+  records.push(record);
+  now = Math.max(now,at);
+  return record;
+}
+function question(title,at,formal,answer,related,extra=[]) {
+  const steps = [];
+  for (const record of related) {
+    for (const step of record.steps) {
+      if (extra.length && !extra.includes(step.edge)) continue;
+      steps.push({...step,role:'чтение истории',source:record.id,sourceRole:step.role});
+    }
+  }
+  const touched = [...new Set(steps.map(step=>step.edge))];
+  const vertices = [...new Set(touched.flatMap(key=>edges[key].slice(0,2)))];
+  const record = {id:`В${String(++questionCount).padStart(2,'0')}`,at,kind:'question',title,steps,touched,nodes:vertices,formal,answer,refs:related.map(item=>item.id)};
+  records.push(record);
+  return record;
+}
+function loadActions() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+    return Array.isArray(saved) ? saved.filter(action=>Object.hasOwn(titles,action)) : [];
+  } catch { return []; }
+}
+function saveActions() {
+  try { localStorage.setItem(storageKey,JSON.stringify(userActions)); } catch { /* file storage is optional */ }
+}
+function init(actions=[]) {
+  state = {...initial}; records = []; now = initialTime; refs = {}; commandCount = 0; questionCount = 0;
+  const sample = [
+    [18,9,0,'powerOn'],[18,9,2,'volumeUp'],[18,9,4,'brightUp'],[18,9,6,'autoOn'],[18,9,8,'panelOff'],[18,9,10,'panelOn','autoYes'],[18,10,0,'kOn'],[18,10,5,'ksOff'],[18,10,9,'ksOn'],
+    [20,11,0,'volumeDown'],[20,11,3,'brightDown'],[20,11,8,'autoOff'],[20,11,10,'panelOff'],[20,11,11,'powerOn','denied'],[20,11,12,'panelOn','autoNo'],[20,11,20,'powerOn'],[20,13,0,'kOn'],[20,13,3,'kOff'],
+    [22,15,2,'volumeUp'],[22,15,5,'brightUp'],[22,15,6,'autoOn'],[22,15,9,'powerOff'],[22,16,0,'kOn'],[22,16,5,'ksOff'],[22,16,10,'ksOn'],
+    [23,17,50,'panelOff'],[23,17,52,'panelOn','restored'],[23,17,54,'autoOff'],[23,18,0,'powerOff'],[23,18,10,'kOn','heated'],[23,18,12,'powerOn','tvAfter'],[23,18,14,'volumeUp','volume'],[23,18,15,'brightDown','brightness'],[23,18,16,'kOff','cooled']
+  ];
+  for (const [date,h,m,action,ref] of sample) {
+    const record = simulate(action,time(date,h,m));
+    if (ref) refs[ref] = record;
+  }
+  const seeds = [
+    ['Включился ли ТВ после нагрева воды?', 'после(включение_ТВ, нагрев_воды) → 18:12 > 18:10','Да. Вода нагрелась в 18:10, ТВ включился в 18:12. Δ = 2 мин.',[refs.heated,refs.tvAfter],['kettleWater','remoteTv']],
+    ['Включился ли ТВ из-за нагрева воды?', 'причина(ТВ = ВКЛ @ 18:12) → Пульт.ВКЛ','Нет. ТВ включили с пульта. Нагрев воды не был причиной.',[refs.heated,refs.tvAfter],['kettleWater','remoteTv','tvSocket']],
+    ['Что изменилось после «Громкость +1»?', `результат(Пульт.громкость(+1) @ 18:14) → ${refs.volume.before.volume} → ${refs.volume.after.volume}`,`ТВ был включён. Громкость выросла с ${refs.volume.before.volume} до ${refs.volume.after.volume}.`,[refs.volume],[]],
+    ['Почему ТВ не включился после подачи питания 20 ноября?', 'ТВ @ 20 ноя 11:12 → питание = ВКЛ, авто = ВЫКЛ','Питание восстановилось, но автовключение было отключено.',[refs.autoNo],[]],
+    ['Почему ТВ включился сам 18 ноября?', 'ТВ @ 18 ноя 09:10 → питание восстановилось ∧ авто = ВКЛ','Питание восстановилось при активном автовключении.',[refs.autoYes],[]],
+    ['Было ли питание в розетке ТВ в 17:53?', 'значение(розетка_ТВ, 23 ноя 17:53) → ВКЛ','Да. Щиток включили в 17:52.',[refs.restored],['socketPanel']],
+    ['Какой была вода в чайнике в 18:11?', 'значение(температура_воды, 23 ноя 18:11) → горячая','Горячая. В учебной модели нагрев начался в 18:10.',[refs.heated],['kettleWater','kettleSocket']],
+    ['Что произошло с водой после выключения чайника?', 'результат(Чайник.ВЫКЛ @ 18:16) → холодная','В учебной модели вода перешла в состояние «холодная».',[refs.cooled],['kettleWater']],
+    ['Что стало с яркостью после «−1»?', 'результат(Пульт.яркость(−1) @ 18:15) → 56 → 55','Яркость уменьшилась с 56 до 55.',[refs.brightness],[]],
+    ['Почему команда «Вкл.» не сработала утром 20 ноября?', 'команда(Пульт.ВКЛ @ 20 ноя 11:11) ∧ питание = ВЫКЛ → ТВ = ВЫКЛ','На момент команды питания в розетке не было.',[refs.denied],[]],
+    ['Какое состояние у телевизора в 18:16?', `состояние(группа ТВ, 23 ноя 18:16) → {ВКЛ, авто ВЫКЛ, ${state.volume}, ${state.brightness}}`,`ТВ включён, автовключение отключено, громкость ${state.volume}, яркость ${state.brightness}.`,[refs.tvAfter,refs.volume,refs.brightness,records.find(r=>r.at===time(23,17,54))],[]]
+  ];
+  seeds.forEach((item,index)=>question(item[0],time(23,18,31)-index*minute,item[1],item[2],item[3],item[4]));
+  const group = records.at(-1);
+  Object.values(ownEdges).forEach(key=>{group.touched.push(key); group.steps.push({edge:key,role:'чтение группы',detail:`${nodes[edges[key][1]].name} = ${valueOf(edges[key][1],state[edges[key][1]])}`});});
+  group.nodes.push('tvGroup');
+  now = Math.max(seededEnd,...records.map(record=>record.at));
+  activeId = 'В01'; selection = null; viewTime = null; filter = 'all';
+  userActions = [...actions];
+  for (const action of userActions) activeId = simulate(action,now+minute).id;
+}
+const roles = {'команда':'команда','чтение':'чтение','триггер':'событие','пересчёт':'пересчёт','чтение истории':'история','чтение группы':'группа'};
+const kindName = {command:'Команда',question:'Вопрос'};
+const ordered = () => [...records].sort((a,b)=>b.at-a.at);
+const active = () => records.find(record=>record.id === activeId);
+const displayedTime = () => viewTime ?? now;
+const displayedState = () => ordered().find(record=>record.kind==='command' && record.at<=displayedTime())?.after ?? initial;
+const edgeLabel = key => {
+  const [a,b,membership] = edges[key];
+  return `${nodes[a].name} ${membership ? '·' : '—'} ${nodes[b].name}`;
+};
+function edgeStats(key) {
+  const matches = ordered().filter(record=>record.kind==='command' && record.at<=displayedTime() && record.touched.includes(key));
+  const age = matches.length ? Math.max(0,(displayedTime()-matches[0].at)/minute) : null;
+  return {count:matches.length,age,weight:age===null ? null : 0.5**(age/60)};
+}
+const nodeHeight = 54;
+function segment([first,second]) {
+  const center = key => ({x:nodes[key].x+nodes[key].w/2,y:nodes[key].y+nodeHeight/2});
+  const a = center(first), b = center(second);
+  const dx = b.x-a.x, dy = b.y-a.y;
+  const inset = key => Math.min(nodes[key].w/2/Math.abs(dx),nodeHeight/2/Math.abs(dy));
+  return {
+    x:a.x+dx*inset(first), y:a.y+dy*inset(first),
+    dx:dx*(1-inset(first)-inset(second)), dy:dy*(1-inset(first)-inset(second))
+  };
+}
+function crossing(a,b) {
+  const determinant = a.dx*b.dy-a.dy*b.dx;
+  if (Math.abs(determinant)<0.01) return null;
+  const dx=b.x-a.x, dy=b.y-a.y;
+  const t=(dx*b.dy-dy*b.dx)/determinant, u=(dx*a.dy-dy*a.dx)/determinant;
+  return t>0.035 && t<0.965 && u>0.035 && u<0.965 ? t : null;
+}
+const segments = Object.fromEntries(Object.entries(edges).map(([key,edge])=>[key,segment(edge)]));
+function edgePath(key, above, widths) {
+  const line=segments[key];
+  const length=Math.hypot(line.dx,line.dy);
+  const gaps=above.map(other=>{
+    const at=crossing(line,segments[other]);
+    const half=(widths[other]/2+3)/length;
+    return at===null ? null : [Math.max(0,at-half),Math.min(1,at+half)];
+  }).filter(Boolean).sort((a,b)=>a[0]-b[0]);
+  const point=t=>`${line.x+t*line.dx} ${line.y+t*line.dy}`;
+  let cursor=0, path='';
+  for (const [start,end] of [...gaps,[1,1]]) {
+    if (start>cursor) path+=`M${point(cursor)} L${point(start)} `;
+    cursor=Math.max(cursor,end);
+  }
+  return path;
+}
+function drawGraph() {
+  const snapshot = displayedState();
+  const current = active();
+  const priority = key => selection?.key===key ? 3 : current?.touched.includes(key) ? 2 : edges[key][2] ? 0 : 1;
+  const order = Object.keys(edges).sort((a,b)=>priority(a)-priority(b));
+  const stats=Object.fromEntries(order.map(key=>[key,edgeStats(key)]));
+  const widths=Object.fromEntries(order.map(key=>[key,edges[key][2] ? 1.4 : Math.min(5.5,1.4+stats[key].count*.38)]));
+  const paths = order.map((key,index)=>{
+    const membership=edges[key][2];
+    const path=edgePath(key,order.slice(index+1),widths);
+    const line=segments[key];
+    const x=line.x+line.dx*.52, y=line.y+line.dy*.52-8;
+    const {age} = stats[key];
+    const highlighted = current?.touched.includes(key);
+    const chosen = selection?.key===key && selection.type==='edge';
+    const cls = ['edge',membership?'membership':'',!membership && age===null?'future':'',age>=30?'aged':'',highlighted?'active':'',chosen?'selected':''].join(' ');
+    const stepRoles = [...new Set((current?.steps ?? []).filter(step=>step.edge===key).map(step=>roles[step.role]))];
+    const label = highlighted && stepRoles.length ? `<text class="role" x="${x}" y="${y}" text-anchor="middle">${esc(stepRoles.length>1 ? stepRoles[0]+' · '+stepRoles[1] : stepRoles[0])}</text>` : '';
+    return `<g class="${cls}" data-edge="${key}" tabindex="0" role="button" aria-label="${esc(edgeLabel(key))}"><path class="hit" d="${path}"/><path class="visible" d="${path}" stroke-width="${widths[key]}"/>${label}</g>`;
+  }).join('');
+  const vertices = Object.entries(nodes).map(([key,node])=>{
+    const reading=Object.hasOwn(snapshot,key);
+    const positive=snapshot[key]===true || snapshot[key]==='горячая';
+    const isSwitch=typeof snapshot[key]==='boolean';
+    const value = reading ? valueOf(key,snapshot[key]) : node.type==='group' ? 'Группа' : 'Источник команд';
+    const highlighted = current?.nodes.includes(key);
+    const chosen = selection?.key===key && selection.type==='node';
+    const badge=reading ? `<rect class="badge ${positive?'on':''}" x="${node.x+10}" y="${node.y+25}" width="${isSwitch?64:Math.max(31,String(value).length*8+14)}" height="22" rx="4"/>` : '';
+    const dot=isSwitch ? `<circle class="state-dot ${positive?'on':''}" cx="${node.x+19}" cy="${node.y+36}" r="3"/>` : '';
+    return `<g class="node ${node.type ?? ''} ${highlighted?'active':''} ${chosen?'selected':''}" data-node="${key}" tabindex="0" role="button" aria-label="${esc(node.name+', '+value)}"><rect class="body" x="${node.x}" y="${node.y}" width="${node.w}" height="${nodeHeight}" rx="7"/><text class="name" x="${node.x+10}" y="${node.y+18}">${esc(node.name)}</text>${badge}${dot}<text class="${reading?'reading':'value'} ${positive?'on':''}" x="${node.x+(reading?(isSwitch?27:17):10)}" y="${node.y+40}">${esc(value)}</text></g>`;
+  }).join('');
+  const focus = document.activeElement?.dataset;
+  svg.innerHTML = '<defs><pattern id="graph-grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dot" cx="1" cy="1" r="0.75"/></pattern></defs><rect width="920" height="479" fill="url(#graph-grid)" aria-hidden="true"/>' + paths + vertices;
+  if (focus?.node || focus?.edge) svg.querySelector(focus.node ? `[data-node="${focus.node}"]` : `[data-edge="${focus.edge}"]`)?.focus();
+}
+const controlGroups = [
+  ['Пульт',[
+    ['Громкость',[['−','volumeDown'],['+','volumeUp']]],['Яркость',[['−','brightDown'],['+','brightUp']]],
+    [nodes.tv.name,[['Выкл.','powerOff'],['Вкл.','powerOn']],'tv'],['Автовключение',[['Выкл.','autoOff'],['Вкл.','autoOn']],'auto']
+  ]],
+  ['Питание и кухня',[
+    ['Щиток · розетка ТВ',[['Выкл.','panelOff'],['Вкл.','panelOn']],'panel'],
+    ['Розетка кухни',[['Выкл.','ksOff'],['Вкл.','ksOn']],'ks'],['Чайник',[['Выкл.','kOff'],['Вкл.','kOn']],'kettle']
+  ]]
+];
+function drawControls() {
+  const controlFocus = document.activeElement?.dataset?.action;
+  byId('controls').innerHTML = controlGroups.map(([name,items])=>`<div class="controls" role="group" aria-label="${esc(name)}">${items.map(([label, buttons,key])=>`<div class="control"><span>${label}</span><div class="btns">${buttons.map(([button,action],index)=>`<button type="button" data-action="${action}" data-current="${key ? state[key]===Boolean(index) : false}" aria-label="${esc(`${label} · ${button}`)}"${key ? ` aria-pressed="${state[key]===Boolean(index)}"` : ''}>${button}</button>`).join('')}</div></div>`).join('')}</div>`).join('');
+  if (controlFocus) byId('controls').querySelector(`[data-action="${controlFocus}"]`)?.focus();
+  byId('command-clock').textContent = `Новая команда · ${formatTime(now+minute)}`;
+  const times = [
+    ['live','Текущий момент'],[time(18,9,11),'18 ноя · 09:11'],[time(20,11,13),'20 ноя · 11:13'],
+    [time(23,17,53),'23 ноя · 17:53'],[time(23,18,11),'23 ноя · 18:11'],[time(23,18,12),'23 ноя · 18:12']
+  ];
+  if (viewTime!==null && !times.some(([value])=>value===viewTime)) times.push([viewTime,formatTime(viewTime)]);
+  byId('snapshot').innerHTML = times.map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
+  byId('snapshot').value = viewTime ?? 'live';
+}
+const chip = (text,kind='') => `<span class="chip ${kind}">${esc(text)}</span>`;
+const traceBlock = (label,html,kind='') => `<section class="trace-block ${kind}"><h3>${label}</h3>${html}</section>`;
+function stepContents(step, showRoute=true) {
+  const [a,b] = edges[step.edge];
+  const chips = chip(step.role,'role-tag')+(step.sourceRole?chip(step.sourceRole):'')+(step.source?chip(step.source,'ref-tag'):'');
+  const route = showRoute ? `<span class="route">${esc(nodes[a].name)} <span aria-hidden="true">—</span> ${esc(nodes[b].name)}</span>` : '';
+  return `<span class="chips">${chips}</span>${route}<code>${esc(step.detail)}</code>`;
+}
+function trace(record) {
+  const query = record.formal ? traceBlock('Запрос',`<code>${esc(record.formal)}</code>`) : '';
+  const steps = record.steps.length ? traceBlock('Шаги',`<ol class="step-list">${record.steps.map(step=>`<li class="step">${stepContents(step)}</li>`).join('')}</ol>`) : '';
+  const formula = record.formula ? traceBlock('Функция',`<code>${esc(record.formula)}</code>`) : '';
+  const result = record.results?.length ? traceBlock('Результат',`<ul class="step-list">${record.results.map(({key,from,to})=>`<li class="step"><div class="route">${esc(nodes[key].name)}</div><code>${esc(`${from} → ${to}`)}</code></li>`).join('')}</ul>`) : '';
+  const answer = record.answer ? traceBlock('Ответ',`<p>${esc(record.answer)}</p>`,'answer') : '';
+  return `<div class="trace">${query}${steps}${formula}${result}${answer}</div>`;
+}
+function drawHistory() {
+  const box = byId('history');
+  const scroll = box.scrollTop;
+  const buttonFocus = document.activeElement?.dataset?.record;
+  byId('filters').innerHTML = [['all','Все'],['question','Вопросы'],['command','Команды']].map(([key,label])=>`<button data-filter="${key}" aria-pressed="${filter===key}">${label}</button>`).join('');
+  const sorted = ordered();
+  const items = filter==='all' ? sorted : sorted.filter(record=>record.kind===filter);
+  box.innerHTML = items.map(record=>{
+    const open = record.id===activeId;
+    return `<article class="entry ${open?'open':''}"><button data-record="${record.id}" aria-expanded="${open}"><span class="kind">${kindName[record.kind]} · ${record.id}</span><time>${formatTime(record.at)}</time><span class="chevron" aria-hidden="true">⌄</span><span class="label">${esc(record.title)}</span></button>${open ? trace(record) : ''}</article>`;
+  }).join('');
+  if (buttonFocus) box.querySelector(`[data-record="${buttonFocus}"]`)?.focus({preventScroll:true});
+  box.scrollTop = scroll;
+}
+const field = (label,html) => `<div class="field"><dt>${label}</dt><dd>${html}</dd></div>`;
+function drawDetails() {
+  const box = byId('details');
+  const kind = byId('detail-kind');
+  if (!selection) {
+    kind.textContent = '';
+    box.innerHTML = '<p class="meta">Выберите вершину или линию.</p>';
+    return;
+  }
+  const {type,key} = selection;
+  if (type==='node') {
+    const node = nodes[key];
+    const snapshot = displayedState();
+    kind.textContent = node.type==='group' ? 'Группа' : 'Вершина';
+    const members = key==='tvGroup' ? ['tv','volume','brightness','auto','remote'] : ['kettle','water'];
+    const values = node.type==='group' ? field('Состав',`<div class="chips">${members.map(id=>chip(Object.hasOwn(snapshot,id)?`${nodes[id].name}: ${valueOf(id,snapshot[id])}`:nodes[id].name)).join('')}</div>`) : Object.hasOwn(snapshot,key) ? field('Значение',`<span class="field-value">${esc(valueOf(key,snapshot[key]))}</span>`) : '';
+    box.innerHTML = `<h3>${esc(node.name)}</h3><dl class="fields">${values}${node.note?field('Роль',esc(node.note)):''}${node.formula?field('Функция',`<code>${esc(node.formula)}</code>`):''}</dl>`;
+    return;
+  }
+  const stats = edgeStats(key);
+  const membership = edges[key][2];
+  const rows = ordered().filter(record=>record.touched.includes(key)).map(record=>`<button class="event-row" data-related="${record.id}"><span class="meta">${record.id} · ${formatTime(record.at)}</span><strong>${esc(record.title)}</strong>${record.steps.filter(step=>step.edge===key).map(step=>`<span class="step">${stepContents(step,false)}</span>`).join('')}</button>`).join('');
+  kind.textContent = membership ? 'Принадлежность' : 'Зависимость';
+  const statsFields = membership ? '' : field('На выбранный момент',`<div class="chips">${chip(`Событий: ${stats.count}`)}${stats.weight===null?'':chip(`Вес: ${stats.weight.toFixed(2).replace('.',',')}`)+chip(stats.age>=30?'Стареющая':'Недавняя')}</div>`);
+  box.innerHTML = `<h3>${esc(edgeLabel(key))}</h3><dl class="fields">${statsFields}${field('История связи',rows || '<p class="meta">Записей пока нет.</p>')}</dl>`;
+}
+function render() { drawGraph(); drawControls(); drawHistory(); drawDetails(); }
+function selectGraph(target) {
+  const item = target.closest('[data-node],[data-edge]');
+  if (!item && !selection) return;
+  selection = !item ? null : item.dataset.node ? {type:'node',key:item.dataset.node} : {type:'edge',key:item.dataset.edge};
+  drawGraph(); drawDetails();
+}
+function selectRecord(id,detail=false) {
+  const record = records.find(item=>item.id===id);
+  if (!record) return;
+  if (activeId===id && !detail) {
+    activeId = null;
+    render();
+    return;
+  }
+  activeId = id;
+  viewTime = record.kind==='command' && record.at===now ? null : record.at;
+  if (detail && filter!=='all' && filter!==record.kind) filter = 'all';
+  render();
+  const entry = byId('history').querySelector('.open');
+  if (entry && detail) entry.scrollIntoView({block:'nearest'});
+}
+svg.parentElement.addEventListener('click',event=>selectGraph(event.target));
+svg.addEventListener('keydown',event=>{
+  if (event.key==='Enter' || event.key===' ') { event.preventDefault(); selectGraph(event.target); }
+});
+byId('controls').addEventListener('click',event=>{
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const record = simulate(button.dataset.action,now+minute);
+  userActions.push(button.dataset.action);
+  saveActions();
+  viewTime = null;
+  activeId = record.id;
+  if (filter==='question') filter = 'all';
+  const result = record.results.at(-1);
+  byId('notice').textContent = `${record.id} · ${nodes[result.key].name}: ${result.from} → ${result.to}`;
+  render();
+  byId('history').scrollTop = 0;
+});
+byId('history').addEventListener('click',event=>{
+  const item = event.target.closest('[data-record]');
+  if (item) selectRecord(item.dataset.record);
+});
+byId('details').addEventListener('click',event=>{
+  const item = event.target.closest('[data-related]');
+  if (item) selectRecord(item.dataset.related,true);
+});
+byId('filters').addEventListener('click',event=>{
+  const item = event.target.closest('[data-filter]');
+  if (!item) return;
+  filter = item.dataset.filter;
+  drawHistory();
+  byId('filters').querySelector(`[data-filter="${filter}"]`)?.focus({preventScroll:true});
+  byId('history').scrollTop = 0;
+});
+byId('snapshot').addEventListener('change',event=>{
+  viewTime = event.target.value==='live' ? null : Number(event.target.value);
+  activeId = null;
+  render();
+});
+byId('reset').addEventListener('click',()=>{
+  init();
+  saveActions();
+  byId('notice').textContent = 'Демонстрационные данные восстановлены.';
+  render();
+  byId('history').scrollTop = 0;
+});
+init(loadActions());
+render();
+</script>
