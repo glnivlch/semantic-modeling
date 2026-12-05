@@ -1,5 +1,5 @@
 {
-  "about": "Общие данные для имитаций модулей. bootstrap.reopened содержит полную историю эталонного фрагмента. bootstrap.before_appointment — подготовленный снимок для отдельного сценария назначения. ID и значения времени фиксированы для приёмки.",
+  "about": "Ревизия 2. Снимки, входы, планы, сохранённые результаты и отрицательные сценарии для реализации и приёмки. ID объектов символические. bootstrap.reopened содержит завершённые действия и вопросы.",
   "bootstrap": {
     "empty": {
       "graph": {
@@ -65,7 +65,8 @@
               "version_id": "v_a_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -79,7 +80,8 @@
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
               "deleted": false,
-              "status": "работает"
+              "status": "работает",
+              "run_id": "run_seed"
             }
           },
           {
@@ -92,7 +94,8 @@
               "version_id": "v_fault_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -105,7 +108,21 @@
               "version_id": "v_pump_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "node",
+            "id": "msg_41",
+            "labels": [
+              "Message"
+            ],
+            "properties": {
+              "msg_id": "msg_41",
+              "text": "У нас есть А, Б, насос и засор трубы.",
+              "kind": "action",
+              "timestamp": "2026-11-15T11:20:00"
             }
           }
         ],
@@ -118,7 +135,8 @@
             "to": "v_a_1",
             "properties": {
               "version_ref_id": "vr_a_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -129,7 +147,8 @@
             "to": "v_b_1",
             "properties": {
               "version_ref_id": "vr_b_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -140,7 +159,8 @@
             "to": "v_fault_1",
             "properties": {
               "version_ref_id": "vr_fault_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -151,12 +171,184 @@
             "to": "v_pump_1",
             "properties": {
               "version_ref_id": "vr_pump_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_a",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "a",
+            "properties": {
+              "start_action_id": "sa_seed_a",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_b",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "b",
+            "properties": {
+              "start_action_id": "sa_seed_b",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_fault",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "fault",
+            "properties": {
+              "start_action_id": "sa_seed_fault",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_pump",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "pump",
+            "properties": {
+              "start_action_id": "sa_seed_pump",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           }
         ]
       },
-      "history": []
+      "history": [
+        {
+          "message_id": "msg_41",
+          "request_id": "00000000-0000-4000-8000-000000000041",
+          "message_no": 41,
+          "timestamp": "2026-11-15T11:20:00",
+          "text": "У нас есть А, Б, насос и засор трубы.",
+          "kind": "action",
+          "status": "ok",
+          "result": {
+            "rows": [
+              {
+                "node": {
+                  "type": "node",
+                  "id": "a",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "a",
+                    "name": "А"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_a_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_a_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "run_id": "run_seed"
+                  }
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "id": "b",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "b",
+                    "name": "Б"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_b_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_b_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "status": "работает",
+                    "run_id": "run_seed"
+                  }
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "id": "fault",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "fault",
+                    "name": "Засор трубы"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_fault_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_fault_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "run_id": "run_seed"
+                  }
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "id": "pump",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "pump",
+                    "name": "Насос"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_pump_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_pump_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "run_id": "run_seed"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
     },
     "reopened": {
       "graph": {
@@ -215,7 +407,8 @@
               "version_id": "v_a_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -229,7 +422,8 @@
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
               "deleted": false,
-              "status": "работает"
+              "status": "работает",
+              "run_id": "run_seed"
             }
           },
           {
@@ -242,7 +436,8 @@
               "version_id": "v_fault_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -255,7 +450,8 @@
               "version_id": "v_pump_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -325,6 +521,47 @@
               "run_id": "run_18",
               "event_id": "event_resign"
             }
+          },
+          {
+            "type": "node",
+            "id": "msg_41",
+            "labels": [
+              "Message"
+            ],
+            "properties": {
+              "msg_id": "msg_41",
+              "text": "У нас есть А, Б, насос и засор трубы.",
+              "kind": "action",
+              "timestamp": "2026-11-15T11:20:00"
+            }
+          },
+          {
+            "type": "node",
+            "id": "v_pump_2",
+            "labels": [
+              "Version"
+            ],
+            "properties": {
+              "version_id": "v_pump_2",
+              "version_no": 2,
+              "timestamp": "2026-11-15T11:54:00",
+              "deleted": false,
+              "run_id": "run_21",
+              "status": "остановлен"
+            }
+          },
+          {
+            "type": "node",
+            "id": "msg_50",
+            "labels": [
+              "Message"
+            ],
+            "properties": {
+              "msg_id": "msg_50",
+              "text": "Насос остановился.",
+              "kind": "action",
+              "timestamp": "2026-11-15T11:54:00"
+            }
           }
         ],
         "relationships": [
@@ -336,7 +573,8 @@
             "to": "v_a_1",
             "properties": {
               "version_ref_id": "vr_a_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -347,7 +585,8 @@
             "to": "v_b_1",
             "properties": {
               "version_ref_id": "vr_b_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -358,7 +597,8 @@
             "to": "v_fault_1",
             "properties": {
               "version_ref_id": "vr_fault_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -369,7 +609,8 @@
             "to": "v_pump_1",
             "properties": {
               "version_ref_id": "vr_pump_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -463,7 +704,8 @@
               "label": "вызвал увольнение",
               "timestamp": "2026-11-15T11:50:00",
               "event_timestamp": "2026-11-15T11:50:00",
-              "run_id": "run_18"
+              "run_id": "run_18",
+              "event_time_source": "message_clock"
             }
           },
           {
@@ -477,7 +719,8 @@
               "label": "вызвал остановку",
               "timestamp": "2026-11-15T11:50:00",
               "event_timestamp": "2026-11-15T11:50:00",
-              "run_id": "run_19"
+              "run_id": "run_19",
+              "event_time_source": "message_clock"
             }
           },
           {
@@ -491,7 +734,8 @@
               "label": "вызвал остановку",
               "timestamp": "2026-11-15T11:50:00",
               "event_timestamp": "2026-11-15T11:50:00",
-              "run_id": "run_20"
+              "run_id": "run_20",
+              "event_time_source": "message_clock"
             }
           },
           {
@@ -529,21 +773,94 @@
               "run_id": "run_20",
               "timestamp": "2026-11-15T11:50:00"
             }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_a",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "a",
+            "properties": {
+              "start_action_id": "sa_seed_a",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_b",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "b",
+            "properties": {
+              "start_action_id": "sa_seed_b",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_fault",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "fault",
+            "properties": {
+              "start_action_id": "sa_seed_fault",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_pump",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "pump",
+            "properties": {
+              "start_action_id": "sa_seed_pump",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_21",
+            "relationship_type": "START_ACTION",
+            "from": "msg_50",
+            "to": "pump",
+            "properties": {
+              "start_action_id": "sa_21",
+              "timestamp": "2026-11-15T11:54:00",
+              "run_id": "run_21"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "vr_pump_2",
+            "relationship_type": "HAS_VERSION",
+            "from": "pump",
+            "to": "v_pump_2",
+            "properties": {
+              "version_ref_id": "vr_pump_2",
+              "timestamp": "2026-11-15T11:54:00",
+              "run_id": "run_21"
+            }
           }
         ]
       },
       "history": [
         {
-          "message_id": "msg_42",
-          "message_no": 42,
-          "timestamp": "2026-11-15T11:30:00",
-          "text": "А теперь руководит Б",
+          "message_id": "msg_41",
+          "request_id": "00000000-0000-4000-8000-000000000041",
+          "message_no": 41,
+          "timestamp": "2026-11-15T11:20:00",
+          "text": "У нас есть А, Б, насос и засор трубы.",
           "kind": "action",
           "status": "ok",
           "result": {
             "rows": [
               {
-                "a": {
+                "node": {
                   "type": "node",
                   "id": "a",
                   "labels": [
@@ -554,7 +871,128 @@
                     "name": "А"
                   }
                 },
-                "r": {
+                "version": {
+                  "type": "node",
+                  "id": "v_a_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_a_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "run_id": "run_seed"
+                  }
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "id": "b",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "b",
+                    "name": "Б"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_b_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_b_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "status": "работает",
+                    "run_id": "run_seed"
+                  }
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "id": "fault",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "fault",
+                    "name": "Засор трубы"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_fault_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_fault_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "run_id": "run_seed"
+                  }
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "id": "pump",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "pump",
+                    "name": "Насос"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_pump_1",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_pump_1",
+                    "version_no": 1,
+                    "timestamp": "2026-11-15T11:20:00",
+                    "deleted": false,
+                    "run_id": "run_seed"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "message_id": "msg_42",
+          "message_no": 42,
+          "timestamp": "2026-11-15T11:30:00",
+          "text": "А теперь руководит Б",
+          "kind": "action",
+          "status": "ok",
+          "result": {
+            "rows": [
+              {
+                "source": {
+                  "type": "node",
+                  "id": "a",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "a",
+                    "name": "А"
+                  }
+                },
+                "edge": {
                   "type": "relationship",
                   "id": "state_1",
                   "relationship_type": "STATE",
@@ -569,7 +1007,7 @@
                     "start_date": "2026-11-15T11:30:00"
                   }
                 },
-                "b": {
+                "target": {
                   "type": "node",
                   "id": "b",
                   "labels": [
@@ -582,7 +1020,8 @@
                 }
               }
             ]
-          }
+          },
+          "request_id": "00000000-0000-4000-8000-000000000042"
         },
         {
           "message_id": "q_43",
@@ -634,7 +1073,8 @@
                 }
               }
             ]
-          }
+          },
+          "request_id": "00000000-0000-4000-8000-000000000043"
         },
         {
           "message_id": "msg_44",
@@ -646,7 +1086,7 @@
           "result": {
             "rows": [
               {
-                "a": {
+                "source": {
                   "type": "node",
                   "id": "a",
                   "labels": [
@@ -657,7 +1097,7 @@
                     "name": "А"
                   }
                 },
-                "r": {
+                "edge": {
                   "type": "relationship",
                   "id": "state_1",
                   "relationship_type": "STATE",
@@ -674,7 +1114,7 @@
                     "end_run_id": "run_16"
                   }
                 },
-                "b": {
+                "target": {
                   "type": "node",
                   "id": "b",
                   "labels": [
@@ -687,7 +1127,8 @@
                 }
               }
             ]
-          }
+          },
+          "request_id": "00000000-0000-4000-8000-000000000044"
         },
         {
           "message_id": "msg_45",
@@ -699,7 +1140,7 @@
           "result": {
             "rows": [
               {
-                "a": {
+                "source": {
                   "type": "node",
                   "id": "a",
                   "labels": [
@@ -710,7 +1151,7 @@
                     "name": "А"
                   }
                 },
-                "r": {
+                "edge": {
                   "type": "relationship",
                   "id": "state_2",
                   "relationship_type": "STATE",
@@ -725,7 +1166,7 @@
                     "start_date": "2026-11-15T11:45:00"
                   }
                 },
-                "b": {
+                "target": {
                   "type": "node",
                   "id": "b",
                   "labels": [
@@ -738,7 +1179,8 @@
                 }
               }
             ]
-          }
+          },
+          "request_id": "00000000-0000-4000-8000-000000000045"
         },
         {
           "message_id": "msg_46",
@@ -750,7 +1192,7 @@
           "result": {
             "rows": [
               {
-                "a": {
+                "source": {
                   "type": "node",
                   "id": "a",
                   "labels": [
@@ -761,7 +1203,7 @@
                     "name": "А"
                   }
                 },
-                "r": {
+                "edge": {
                   "type": "relationship",
                   "id": "event_resign",
                   "relationship_type": "EVENT",
@@ -772,10 +1214,102 @@
                     "label": "вызвал увольнение",
                     "timestamp": "2026-11-15T11:50:00",
                     "event_timestamp": "2026-11-15T11:50:00",
-                    "run_id": "run_18"
+                    "run_id": "run_18",
+                    "event_time_source": "message_clock"
                   }
                 },
-                "b": {
+                "target": {
+                  "type": "node",
+                  "id": "b",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "b",
+                    "name": "Б"
+                  }
+                }
+              },
+              {
+                "source": {
+                  "type": "node",
+                  "id": "fault",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "fault",
+                    "name": "Засор трубы"
+                  }
+                },
+                "edge": {
+                  "type": "relationship",
+                  "id": "event_pump_1",
+                  "relationship_type": "EVENT",
+                  "from": "fault",
+                  "to": "pump",
+                  "properties": {
+                    "event_id": "event_pump_1",
+                    "label": "вызвал остановку",
+                    "timestamp": "2026-11-15T11:50:00",
+                    "event_timestamp": "2026-11-15T11:50:00",
+                    "run_id": "run_19",
+                    "event_time_source": "message_clock"
+                  }
+                },
+                "target": {
+                  "type": "node",
+                  "id": "pump",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "pump",
+                    "name": "Насос"
+                  }
+                }
+              },
+              {
+                "source": {
+                  "type": "node",
+                  "id": "fault",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "fault",
+                    "name": "Засор трубы"
+                  }
+                },
+                "edge": {
+                  "type": "relationship",
+                  "id": "event_pump_2",
+                  "relationship_type": "EVENT",
+                  "from": "fault",
+                  "to": "pump",
+                  "properties": {
+                    "event_id": "event_pump_2",
+                    "label": "вызвал остановку",
+                    "timestamp": "2026-11-15T11:50:00",
+                    "event_timestamp": "2026-11-15T11:50:00",
+                    "run_id": "run_20",
+                    "event_time_source": "message_clock"
+                  }
+                },
+                "target": {
+                  "type": "node",
+                  "id": "pump",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "pump",
+                    "name": "Насос"
+                  }
+                }
+              },
+              {
+                "node": {
                   "type": "node",
                   "id": "b",
                   "labels": [
@@ -801,98 +1335,11 @@
                     "run_id": "run_18",
                     "event_id": "event_resign"
                   }
-                },
-                "version_ref": {
-                  "type": "relationship",
-                  "id": "vr_b_2",
-                  "relationship_type": "HAS_VERSION",
-                  "from": "b",
-                  "to": "v_b_2",
-                  "properties": {
-                    "version_ref_id": "vr_b_2",
-                    "timestamp": "2026-11-15T11:50:00",
-                    "run_id": "run_18"
-                  }
-                }
-              },
-              {
-                "source": {
-                  "type": "node",
-                  "id": "fault",
-                  "labels": [
-                    "Denotate"
-                  ],
-                  "properties": {
-                    "id": "fault",
-                    "name": "Засор трубы"
-                  }
-                },
-                "event": {
-                  "type": "relationship",
-                  "id": "event_pump_1",
-                  "relationship_type": "EVENT",
-                  "from": "fault",
-                  "to": "pump",
-                  "properties": {
-                    "event_id": "event_pump_1",
-                    "label": "вызвал остановку",
-                    "timestamp": "2026-11-15T11:50:00",
-                    "event_timestamp": "2026-11-15T11:50:00",
-                    "run_id": "run_19"
-                  }
-                },
-                "target": {
-                  "type": "node",
-                  "id": "pump",
-                  "labels": [
-                    "Denotate"
-                  ],
-                  "properties": {
-                    "id": "pump",
-                    "name": "Насос"
-                  }
-                }
-              },
-              {
-                "source": {
-                  "type": "node",
-                  "id": "fault",
-                  "labels": [
-                    "Denotate"
-                  ],
-                  "properties": {
-                    "id": "fault",
-                    "name": "Засор трубы"
-                  }
-                },
-                "event": {
-                  "type": "relationship",
-                  "id": "event_pump_2",
-                  "relationship_type": "EVENT",
-                  "from": "fault",
-                  "to": "pump",
-                  "properties": {
-                    "event_id": "event_pump_2",
-                    "label": "вызвал остановку",
-                    "timestamp": "2026-11-15T11:50:00",
-                    "event_timestamp": "2026-11-15T11:50:00",
-                    "run_id": "run_20"
-                  }
-                },
-                "target": {
-                  "type": "node",
-                  "id": "pump",
-                  "labels": [
-                    "Denotate"
-                  ],
-                  "properties": {
-                    "id": "pump",
-                    "name": "Насос"
-                  }
                 }
               }
             ]
-          }
+          },
+          "request_id": "00000000-0000-4000-8000-000000000046"
         },
         {
           "message_id": "q_47",
@@ -908,49 +1355,103 @@
                 "count": 2
               }
             ]
+          },
+          "request_id": "00000000-0000-4000-8000-000000000047"
+        },
+        {
+          "message_id": "msg_50",
+          "request_id": "00000000-0000-4000-8000-000000000050",
+          "message_no": 50,
+          "timestamp": "2026-11-15T11:54:00",
+          "text": "Насос остановился.",
+          "kind": "action",
+          "status": "ok",
+          "result": {
+            "rows": [
+              {
+                "node": {
+                  "type": "node",
+                  "id": "pump",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "pump",
+                    "name": "Насос"
+                  }
+                },
+                "version": {
+                  "type": "node",
+                  "id": "v_pump_2",
+                  "labels": [
+                    "Version"
+                  ],
+                  "properties": {
+                    "version_id": "v_pump_2",
+                    "version_no": 2,
+                    "timestamp": "2026-11-15T11:54:00",
+                    "deleted": false,
+                    "run_id": "run_21",
+                    "status": "остановлен"
+                  }
+                }
+              }
+            ]
           }
-        },
-        {
-          "message_id": "msg_48",
-          "message_no": 48,
-          "timestamp": "2026-11-15T11:52:00",
-          "text": "А он что сделал?",
-          "status": "insufficient_input",
-          "response_text": "Уточните, кого вы имеете в виду."
-        },
-        {
-          "message_id": "msg_49",
-          "message_no": 49,
-          "timestamp": "2026-11-15T11:53:00",
-          "text": "Что случилось в 11:50?",
-          "kind": "question",
-          "status": "error",
-          "response_text": "Ответ не получен. Попробуйте отправить вопрос снова."
         }
       ]
     }
   },
   "inputs": {
     "initialization": {
-      "text": "Есть насос и труба. Труба относится к насосному узлу. Засор трубы вызвал остановку насоса."
+      "request_id": "00000000-0000-4000-8000-000000000001",
+      "text": "Есть насос и труба. Труба относится к насосному узлу. Засор трубы вызвал остановку насоса.",
+      "client_timestamp": "2026-11-15T11:20:00"
     },
     "appointment": {
-      "text": "А теперь руководит Б"
+      "request_id": "00000000-0000-4000-8000-000000000042",
+      "text": "А теперь руководит Б",
+      "client_timestamp": "2026-11-15T11:30:00"
     },
     "question": {
-      "text": "Кто сейчас руководит Б?"
+      "request_id": "00000000-0000-4000-8000-000000000043",
+      "text": "Кто сейчас руководит Б?",
+      "client_timestamp": "2026-11-15T11:31:00"
     },
     "close": {
-      "text": "А больше не руководит Б"
+      "request_id": "00000000-0000-4000-8000-000000000044",
+      "text": "А больше не руководит Б",
+      "client_timestamp": "2026-11-15T11:40:00"
     },
     "resume": {
-      "text": "А снова руководит Б"
+      "request_id": "00000000-0000-4000-8000-000000000045",
+      "text": "А снова руководит Б",
+      "client_timestamp": "2026-11-15T11:45:00"
     },
     "multi_action": {
-      "text": "А уволил Б. Засор трубы дважды вызвал остановку насоса."
+      "request_id": "00000000-0000-4000-8000-000000000046",
+      "text": "А уволил Б. Засор трубы дважды вызвал остановку насоса.",
+      "client_timestamp": "2026-11-15T11:50:00"
+    },
+    "scalar": {
+      "request_id": "00000000-0000-4000-8000-000000000047",
+      "text": "Сколько было случаев остановки насоса из-за засора?",
+      "client_timestamp": "2026-11-15T11:51:00"
+    },
+    "direct_change": {
+      "request_id": "00000000-0000-4000-8000-000000000050",
+      "text": "Насос остановился.",
+      "client_timestamp": "2026-11-15T11:54:00"
+    },
+    "relative_date": {
+      "request_id": "00000000-0000-4000-8000-000000000051",
+      "text": "Вчера засор трубы вызвал остановку насоса.",
+      "client_timestamp": "2026-11-15T11:55:00"
     },
     "insufficient": {
-      "text": "А он что сделал?"
+      "request_id": "00000000-0000-4000-8000-000000000048",
+      "text": "А он что сделал?",
+      "client_timestamp": "2026-11-15T11:52:00"
     }
   },
   "fixtures": {
@@ -1215,10 +1716,11 @@
     },
     "read_plan": {
       "kind": "read",
-      "cypher": "MATCH (a:Denotate)-[r:STATE]->(b:Denotate {id: $target_id}) WHERE r.label = $label AND r.active = true RETURN a, r, b",
+      "cypher": "MATCH (a:Denotate)-[r:STATE]->(b:Denotate {id: $target_id})\nWHERE r.label = $label\n  AND CASE\n    WHEN r.start_date IS NULL THEN true\n    WHEN r.start_date IS :: DATE THEN r.start_date <= date(localdatetime($at))\n    ELSE r.start_date <= localdatetime($at)\n  END\n  AND CASE\n    WHEN r.end_date IS NULL THEN r.active IS NULL OR r.active = true\n    WHEN r.end_date IS :: DATE THEN r.end_date >= date(localdatetime($at))\n    ELSE r.end_date > localdatetime($at)\n  END\nMATCH (a)-[:HAS_VERSION]->(va:Version)\nWITH a, r, b, va ORDER BY va.timestamp DESC, va.version_no DESC\nWITH a, r, b, head(collect(va)) AS latest_a\nMATCH (b)-[:HAS_VERSION]->(vb:Version)\nWITH a, r, b, latest_a, vb ORDER BY vb.timestamp DESC, vb.version_no DESC\nWITH a, r, b, latest_a, head(collect(vb)) AS latest_b\nWHERE latest_a.deleted = false AND latest_b.deleted = false\nRETURN a, r, b ORDER BY r.start_date DESC, r.state_id",
       "params": {
         "target_id": "b",
-        "label": "руководит"
+        "label": "руководит",
+        "at": "2026-11-15T11:31:00"
       }
     },
     "neo4j_read": {
@@ -1293,6 +1795,183 @@
     "llm_insufficient": {
       "kind": "insufficient_input",
       "message": "Уточните, кого вы имеете в виду."
+    },
+    "read_bad_syntax": {
+      "kind": "read",
+      "cypher": "MATCH (a:Denotate) RETURN",
+      "params": {}
+    },
+    "read_repair_error": {
+      "code": "read_syntax",
+      "message": "Ожидался столбец или выражение после RETURN."
+    },
+    "read_repaired": {
+      "kind": "read",
+      "cypher": "MATCH (a:Denotate)-[r:STATE]->(b:Denotate {id: $target_id})\nWHERE r.label = $label\n  AND CASE\n    WHEN r.start_date IS NULL THEN true\n    WHEN r.start_date IS :: DATE THEN r.start_date <= date(localdatetime($at))\n    ELSE r.start_date <= localdatetime($at)\n  END\n  AND CASE\n    WHEN r.end_date IS NULL THEN r.active IS NULL OR r.active = true\n    WHEN r.end_date IS :: DATE THEN r.end_date >= date(localdatetime($at))\n    ELSE r.end_date > localdatetime($at)\n  END\nMATCH (a)-[:HAS_VERSION]->(va:Version)\nWITH a, r, b, va ORDER BY va.timestamp DESC, va.version_no DESC\nWITH a, r, b, head(collect(va)) AS latest_a\nMATCH (b)-[:HAS_VERSION]->(vb:Version)\nWITH a, r, b, latest_a, vb ORDER BY vb.timestamp DESC, vb.version_no DESC\nWITH a, r, b, latest_a, head(collect(vb)) AS latest_b\nWHERE latest_a.deleted = false AND latest_b.deleted = false\nRETURN a, r, b ORDER BY r.start_date DESC, r.state_id",
+      "params": {
+        "target_id": "b",
+        "label": "руководит",
+        "at": "2026-11-15T11:31:00"
+      }
+    },
+    "read_path": {
+      "rows": [
+        {
+          "path": {
+            "type": "path",
+            "nodes": [
+              {
+                "type": "node",
+                "id": "b",
+                "labels": [
+                  "Denotate"
+                ],
+                "properties": {
+                  "id": "b",
+                  "name": "Б"
+                }
+              },
+              {
+                "type": "node",
+                "id": "a",
+                "labels": [
+                  "Denotate"
+                ],
+                "properties": {
+                  "id": "a",
+                  "name": "А"
+                }
+              }
+            ],
+            "relationships": [
+              {
+                "type": "relationship",
+                "id": "state_1",
+                "relationship_type": "STATE",
+                "from": "a",
+                "to": "b",
+                "properties": {
+                  "state_id": "state_1",
+                  "label": "руководит",
+                  "active": true,
+                  "run_id": "run_15",
+                  "timestamp": "2026-11-15T11:30:00",
+                  "start_date": "2026-11-15T11:30:00"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "direct_plan": {
+      "kind": "write",
+      "runs": [
+        {
+          "ref": "direct",
+          "trigger_nodes": [
+            {
+              "id": "pump"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "run_ref": "direct",
+          "op": "update_node",
+          "target": {
+            "id": "pump"
+          },
+          "changes": {
+            "status": "остановлен"
+          }
+        }
+      ]
+    },
+    "dated_plan": {
+      "kind": "write",
+      "runs": [
+        {
+          "ref": "past",
+          "trigger_nodes": [
+            {
+              "id": "fault"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "run_ref": "past",
+          "op": "create_edge",
+          "from": {
+            "id": "fault"
+          },
+          "to": {
+            "id": "pump"
+          },
+          "type": "EVENT",
+          "label": "вызвал остановку",
+          "ref": "stopped",
+          "properties": {
+            "event_timestamp": "2026-11-14"
+          }
+        },
+        {
+          "run_ref": "past",
+          "op": "update_node",
+          "target": {
+            "id": "pump"
+          },
+          "event_ref": "stopped",
+          "changes": {
+            "status": "остановлен"
+          }
+        }
+      ]
+    },
+    "closing_cause_plan": {
+      "kind": "write",
+      "runs": [
+        {
+          "ref": "layoff",
+          "trigger_nodes": [
+            {
+              "id": "a"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "op": "update_edge",
+          "run_ref": "layoff",
+          "edge_id": "state_1",
+          "ref": "closed",
+          "changes": {
+            "active": false,
+            "end_date": "2026-11-15T11:40:00"
+          }
+        },
+        {
+          "op": "create_edge",
+          "run_ref": "layoff",
+          "from": {
+            "id": "a"
+          },
+          "to": {
+            "id": "b"
+          },
+          "type": "EVENT",
+          "label": "вызвал увольнение",
+          "cause_ref": {
+            "kind": "state_close",
+            "ref": "closed"
+          },
+          "properties": {}
+        }
+      ]
     }
   },
   "ui_responses": {
@@ -1307,7 +1986,7 @@
         "result": {
           "rows": [
             {
-              "a": {
+              "source": {
                 "type": "node",
                 "id": "a",
                 "labels": [
@@ -1318,7 +1997,7 @@
                   "name": "А"
                 }
               },
-              "r": {
+              "edge": {
                 "type": "relationship",
                 "id": "state_1",
                 "relationship_type": "STATE",
@@ -1333,7 +2012,7 @@
                   "start_date": "2026-11-15T11:30:00"
                 }
               },
-              "b": {
+              "target": {
                 "type": "node",
                 "id": "b",
                 "labels": [
@@ -1346,7 +2025,8 @@
               }
             }
           ]
-        }
+        },
+        "request_id": "00000000-0000-4000-8000-000000000042"
       },
       "graph": {
         "nodes": [
@@ -1404,7 +2084,8 @@
               "version_id": "v_a_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -1418,7 +2099,8 @@
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
               "deleted": false,
-              "status": "работает"
+              "status": "работает",
+              "run_id": "run_seed"
             }
           },
           {
@@ -1431,7 +2113,8 @@
               "version_id": "v_fault_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -1444,7 +2127,8 @@
               "version_id": "v_pump_1",
               "version_no": 1,
               "timestamp": "2026-11-15T11:20:00",
-              "deleted": false
+              "deleted": false,
+              "run_id": "run_seed"
             }
           },
           {
@@ -1459,6 +2143,19 @@
               "kind": "action",
               "timestamp": "2026-11-15T11:30:00"
             }
+          },
+          {
+            "type": "node",
+            "id": "msg_41",
+            "labels": [
+              "Message"
+            ],
+            "properties": {
+              "msg_id": "msg_41",
+              "text": "У нас есть А, Б, насос и засор трубы.",
+              "kind": "action",
+              "timestamp": "2026-11-15T11:20:00"
+            }
           }
         ],
         "relationships": [
@@ -1470,7 +2167,8 @@
             "to": "v_a_1",
             "properties": {
               "version_ref_id": "vr_a_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -1481,7 +2179,8 @@
             "to": "v_b_1",
             "properties": {
               "version_ref_id": "vr_b_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -1492,7 +2191,8 @@
             "to": "v_fault_1",
             "properties": {
               "version_ref_id": "vr_fault_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -1503,7 +2203,8 @@
             "to": "v_pump_1",
             "properties": {
               "version_ref_id": "vr_pump_1",
-              "timestamp": "2026-11-15T11:20:00"
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           },
           {
@@ -1531,6 +2232,54 @@
               "run_id": "run_15",
               "timestamp": "2026-11-15T11:30:00",
               "start_date": "2026-11-15T11:30:00"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_a",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "a",
+            "properties": {
+              "start_action_id": "sa_seed_a",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_b",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "b",
+            "properties": {
+              "start_action_id": "sa_seed_b",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_fault",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "fault",
+            "properties": {
+              "start_action_id": "sa_seed_fault",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
+            }
+          },
+          {
+            "type": "relationship",
+            "id": "sa_seed_pump",
+            "relationship_type": "START_ACTION",
+            "from": "msg_41",
+            "to": "pump",
+            "properties": {
+              "start_action_id": "sa_seed_pump",
+              "timestamp": "2026-11-15T11:20:00",
+              "run_id": "run_seed"
             }
           }
         ]
@@ -1587,7 +2336,8 @@
               }
             }
           ]
-        }
+        },
+        "request_id": "00000000-0000-4000-8000-000000000043"
       }
     },
     "scalar": {
@@ -1605,28 +2355,78 @@
               "count": 2
             }
           ]
-        }
+        },
+        "request_id": "00000000-0000-4000-8000-000000000047"
       }
     },
     "insufficient": {
-      "message": {
-        "message_id": "msg_48",
-        "message_no": 48,
-        "timestamp": "2026-11-15T11:52:00",
-        "text": "А он что сделал?",
-        "status": "insufficient_input",
-        "response_text": "Уточните, кого вы имеете в виду."
+      "error": {
+        "code": "insufficient_input",
+        "message": "Уточните, кого вы имеете в виду."
       }
     },
     "error": {
+      "error": {
+        "code": "llm_unavailable",
+        "message": "Сервис обработки текста недоступен."
+      }
+    },
+    "refresh_warning": {
       "message": {
-        "message_id": "msg_49",
-        "message_no": 49,
-        "timestamp": "2026-11-15T11:53:00",
-        "text": "Что случилось в 11:50?",
-        "kind": "question",
-        "status": "error",
-        "response_text": "Ответ не получен. Попробуйте отправить вопрос снова."
+        "message_id": "msg_42",
+        "message_no": 42,
+        "timestamp": "2026-11-15T11:30:00",
+        "text": "А теперь руководит Б",
+        "kind": "action",
+        "status": "ok",
+        "result": {
+          "rows": [
+            {
+              "source": {
+                "type": "node",
+                "id": "a",
+                "labels": [
+                  "Denotate"
+                ],
+                "properties": {
+                  "id": "a",
+                  "name": "А"
+                }
+              },
+              "edge": {
+                "type": "relationship",
+                "id": "state_1",
+                "relationship_type": "STATE",
+                "from": "a",
+                "to": "b",
+                "properties": {
+                  "state_id": "state_1",
+                  "label": "руководит",
+                  "active": true,
+                  "run_id": "run_15",
+                  "timestamp": "2026-11-15T11:30:00",
+                  "start_date": "2026-11-15T11:30:00"
+                }
+              },
+              "target": {
+                "type": "node",
+                "id": "b",
+                "labels": [
+                  "Denotate"
+                ],
+                "properties": {
+                  "id": "b",
+                  "name": "Б"
+                }
+              }
+            }
+          ]
+        },
+        "request_id": "00000000-0000-4000-8000-000000000042"
+      },
+      "warning": {
+        "code": "snapshot_refresh_failed",
+        "message": "Изменения сохранены. Обновите снимок графа."
       }
     }
   },
@@ -1662,6 +2462,371 @@
       "a",
       "state_1",
       "b"
-    ]
+    ],
+    "direct_change": {
+      "version_id": "v_pump_2",
+      "run_id": "run_21",
+      "message_id": "msg_50"
+    }
+  },
+  "semantic_cases": {
+    "argument_order": {
+      "inputs": [
+        "А состоит в группе Б.",
+        "В группу Б входит А."
+      ],
+      "from": "a",
+      "to": "b",
+      "label": "входит в группу",
+      "expected": "Один смысловой факт с тем же направлением."
+    },
+    "repeated_fact": {
+      "existing_event_id": "event_pump_1",
+      "input": "Я повторно описываю тот же случай остановки насоса.",
+      "expected": "Новый EVENT не появляется."
+    },
+    "mixed_input": {
+      "input": "А руководит Б. Кто руководит Б?",
+      "expected": "insufficient_input, составной ввод не применяется."
+    },
+    "standalone": {
+      "input": "direct_change",
+      "plan": "direct_plan",
+      "version_id": "v_pump_2",
+      "source": "msg_50",
+      "event_count_delta": 0
+    },
+    "relative_date": {
+      "input": "relative_date",
+      "plan": "dated_plan",
+      "stored_event": {
+        "type": "relationship",
+        "id": "event_yesterday",
+        "relationship_type": "EVENT",
+        "from": "fault",
+        "to": "pump",
+        "properties": {
+          "event_id": "event_yesterday",
+          "label": "вызвал остановку",
+          "timestamp": "2026-11-15T11:55:00",
+          "event_timestamp": "2026-11-14",
+          "event_time_source": "explicit",
+          "run_id": "run_22"
+        }
+      },
+      "stored_version": {
+        "type": "node",
+        "id": "v_pump_3",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "version_id": "v_pump_3",
+          "version_no": 3,
+          "timestamp": "2026-11-15T11:55:00",
+          "deleted": false,
+          "run_id": "run_22",
+          "status": "остановлен",
+          "event_id": "event_yesterday"
+        }
+      },
+      "expected": "Остановка описана за 14 ноября. Состояние внесено 15 ноября. До записи версии её нет в срезе прошлого."
+    },
+    "shared_run": {
+      "first": {
+        "type": "relationship",
+        "id": "event_first",
+        "relationship_type": "EVENT",
+        "from": "fault",
+        "to": "pump",
+        "properties": {
+          "run_id": "run_23",
+          "timestamp": "2026-11-15T11:56:00",
+          "event_time_source": "explicit",
+          "event_id": "event_first",
+          "label": "вызвал остановку",
+          "event_timestamp": "2026-11-15T10:00:00"
+        }
+      },
+      "later": {
+        "type": "relationship",
+        "id": "event_later",
+        "relationship_type": "EVENT",
+        "from": "pump",
+        "to": "a",
+        "properties": {
+          "run_id": "run_23",
+          "timestamp": "2026-11-15T11:56:00",
+          "event_time_source": "explicit",
+          "event_id": "event_later",
+          "label": "зафиксировал простой",
+          "event_timestamp": "2026-11-15T10:05:00"
+        }
+      },
+      "after_answer": "Да, запись о простое сделана после остановки.",
+      "cause_answer": "По графу причина простоя не установлена."
+    },
+    "explicit_event_cause": {
+      "first": {
+        "type": "relationship",
+        "id": "event_first",
+        "relationship_type": "EVENT",
+        "from": "fault",
+        "to": "pump",
+        "properties": {
+          "run_id": "run_23",
+          "timestamp": "2026-11-15T11:56:00",
+          "event_time_source": "explicit",
+          "event_id": "event_first",
+          "label": "вызвал остановку",
+          "event_timestamp": "2026-11-15T10:00:00"
+        }
+      },
+      "later": {
+        "type": "relationship",
+        "id": "event_later",
+        "relationship_type": "EVENT",
+        "from": "pump",
+        "to": "a",
+        "properties": {
+          "run_id": "run_23",
+          "timestamp": "2026-11-15T11:56:00",
+          "event_time_source": "explicit",
+          "event_id": "event_later",
+          "label": "зафиксировал простой",
+          "event_timestamp": "2026-11-15T10:05:00",
+          "cause_kind": "event",
+          "cause_id": "event_first"
+        }
+      },
+      "cause_answer": "Да, в графе запись о простое связана с остановкой."
+    },
+    "state_close_cause": {
+      "earlier_state_id": "state_1",
+      "later": {
+        "type": "relationship",
+        "id": "event_later",
+        "relationship_type": "EVENT",
+        "from": "pump",
+        "to": "a",
+        "properties": {
+          "run_id": "run_23",
+          "timestamp": "2026-11-15T11:41:00",
+          "event_time_source": "explicit",
+          "event_id": "event_later",
+          "label": "зафиксировал простой",
+          "event_timestamp": "2026-11-15T11:41:00",
+          "cause_kind": "state_close",
+          "cause_id": "state_1"
+        }
+      },
+      "plan": "closing_cause_plan",
+      "cause_answer": "Причина в графе — закрытие отношения."
+    },
+    "period_cases": [
+      {
+        "start_date": "2026-11-16T10:00:00",
+        "active": true,
+        "at": "2026-11-15T11:31:00",
+        "expected": "inactive"
+      },
+      {
+        "start_date": "2026-11-15",
+        "active": true,
+        "at": "2026-11-15T11:31:00",
+        "expected": "uncertain"
+      },
+      {
+        "active": true,
+        "at": "2026-11-15T11:31:00",
+        "question_time": "now",
+        "expected": "active"
+      },
+      {
+        "active": false,
+        "at": "2026-11-15T11:31:00",
+        "question_time": "now",
+        "expected": "inactive"
+      },
+      {
+        "active": false,
+        "at": "2026-11-13T10:00:00",
+        "question_time": "past",
+        "expected": "uncertain"
+      }
+    ],
+    "different_edge_types_same_endpoints": {
+      "examples": [
+        {
+          "type": "relationship",
+          "id": "demo_type_event",
+          "relationship_type": "EVENT",
+          "from": "fault",
+          "to": "pump",
+          "properties": {
+            "label": "связан",
+            "event_id": "demo_type_event",
+            "timestamp": "2026-11-15T11:41:00",
+            "event_timestamp": "2026-11-15T11:41:00",
+            "event_time_source": "explicit",
+            "run_id": "run_23"
+          }
+        },
+        {
+          "type": "relationship",
+          "id": "demo_type_1",
+          "relationship_type": "STATE",
+          "from": "fault",
+          "to": "pump",
+          "properties": {
+            "label": "связан",
+            "active": true,
+            "state_id": "demo_type_1",
+            "timestamp": "2026-11-15T11:41:00",
+            "run_id": "run_23"
+          }
+        }
+      ],
+      "expected": "Две сводные линии, EVENT и STATE."
+    }
+  },
+  "error_cases": {
+    "ambiguous": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "insufficient_input",
+          "message": "Уточните, кого вы имеете в виду."
+        }
+      },
+      "expected": "Граф и сохранённая история совпадают с состоянием до отправки."
+    },
+    "rollback": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "storage_unavailable",
+          "message": "Не удалось сохранить изменения."
+        }
+      },
+      "expected": "Граф и сохранённая история совпадают с состоянием до отправки."
+    },
+    "query_repair": {
+      "first_plan": "read_bad_syntax",
+      "error": "read_repair_error",
+      "next_plan": "read_repaired",
+      "read_attempts": 2,
+      "expected": "Успех из второй попытки."
+    },
+    "too_many_rows": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "read_limit_exceeded",
+          "message": "Сузьте вопрос."
+        }
+      },
+      "expected": "Граф и сохранённая история совпадают с состоянием до отправки."
+    },
+    "retries_exhausted": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "read_retry_exhausted",
+          "message": "Не удалось сформировать рабочий запрос."
+        }
+      },
+      "max_read_attempts": 3
+    },
+    "lost_response": {
+      "input": "appointment",
+      "repeat_same_submission": true,
+      "applied_count": 1,
+      "saved_message": "msg_42"
+    },
+    "commit_unknown": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "commit_unknown",
+          "message": "Повторите исходную отправку."
+        }
+      },
+      "repeat_same_submission": true,
+      "expected": "При повторе граф сохраняет не более одного результата."
+    },
+    "repeated_id_other_text": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "request_id_conflict",
+          "message": "Этот ID связан с другой отправкой."
+        }
+      },
+      "applied_count": 1
+    },
+    "refresh_failed": {
+      "status": 200,
+      "body": {
+        "message": {
+          "message_id": "msg_42",
+          "message_no": 42,
+          "timestamp": "2026-11-15T11:30:00",
+          "text": "А теперь руководит Б",
+          "kind": "action",
+          "status": "ok",
+          "result": {
+            "rows": [
+              {
+                "source": {
+                  "type": "node",
+                  "id": "a",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "a",
+                    "name": "А"
+                  }
+                },
+                "edge": {
+                  "type": "relationship",
+                  "id": "state_1",
+                  "relationship_type": "STATE",
+                  "from": "a",
+                  "to": "b",
+                  "properties": {
+                    "state_id": "state_1",
+                    "label": "руководит",
+                    "active": true,
+                    "run_id": "run_15",
+                    "timestamp": "2026-11-15T11:30:00",
+                    "start_date": "2026-11-15T11:30:00"
+                  }
+                },
+                "target": {
+                  "type": "node",
+                  "id": "b",
+                  "labels": [
+                    "Denotate"
+                  ],
+                  "properties": {
+                    "id": "b",
+                    "name": "Б"
+                  }
+                }
+              }
+            ]
+          },
+          "request_id": "00000000-0000-4000-8000-000000000042"
+        },
+        "warning": {
+          "code": "snapshot_refresh_failed",
+          "message": "Изменения сохранены. Обновите снимок графа."
+        }
+      },
+      "saved_message": "msg_42",
+      "expected": "До удачного bootstrap не принимать новое сообщение."
+    }
   }
 }
