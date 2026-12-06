@@ -1,0 +1,57 @@
+{
+  "message": "528ef214-0704-4567-97ae-8702d7bf687b",
+  "runs": {
+    "installation": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+    "telemetry": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+    "overheating": "a940e314-088c-47a0-a0a2-6e03f888a8d4",
+    "shutdown": "97cfa8b6-16d6-4631-aef3-ee59b5106028"
+  },
+  "nodes": {
+    "pump": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+    "motor": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+    "sensor": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+    "reading_95": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+    "reading_96": "a746e0f7-14d5-4938-9416-b5525d536f63",
+    "overheat": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+    "stop": "a524e124-34bd-4741-b499-42baf9e4fd4f"
+  },
+  "versions": {
+    "pump:1": "469561a7-4c56-424a-9df8-3714df45e41a",
+    "motor:1": "f02e3204-2173-471f-9bcd-22e9821737eb",
+    "sensor:1": "6f829d3b-84c0-4350-9cb8-299e6d7a6fa4",
+    "reading_95:1": "fcee611f-0505-4b8a-b388-70bfb2a5097f",
+    "reading_96:1": "1dbe0258-9f3b-4f9c-a9f8-a429ce6db7ab",
+    "overheat:1": "bfee9fa6-a647-4d2d-aedc-313159dbc340",
+    "stop:1": "4df1c760-2ed5-409e-ab13-879def74af54",
+    "motor:2": "5425a1f9-1f8c-4cf4-bbb5-e23bc4d0adfd",
+    "pump:2": "b3aa6974-a681-47ea-b1fe-c17f29e3d3bf"
+  },
+  "version_edges": {
+    "pump:1": "522b6431-1282-4715-82a6-e4a95fe5e485",
+    "motor:1": "b32c3100-157d-4f92-86fe-5f68f1f65570",
+    "sensor:1": "81072f59-9b5c-4dd1-89f7-a31109049625",
+    "reading_95:1": "763e8eeb-5681-44df-a625-5519f1cb3e14",
+    "reading_96:1": "79f5de40-1352-4b97-a378-9ed4914d1449",
+    "overheat:1": "156dd60d-5b3b-451f-948f-b21748493111",
+    "stop:1": "916475a3-5cf4-43c2-bd6e-e175d67ba381",
+    "motor:2": "04f9d08e-fc5a-4ea1-bda4-48bdf96731d6",
+    "pump:2": "087ad696-78ce-4088-b405-7559bc5c2dc5"
+  },
+  "edges": {
+    "component": "81267c9a-366d-4584-a22c-266e9404a564",
+    "installation": "7cf20644-f76c-4a6d-b25f-95cdef41e663",
+    "monitoring": "1f6a478a-4288-4bbf-8e7e-70a8749beb89",
+    "emitted_95": "992a6e69-4da1-4215-b80d-c517af87f3e8",
+    "measures_95": "3ee16650-2bd6-4f63-95ee-db4e95e19189",
+    "emitted_96": "24ac583c-250f-48a0-b93c-6f0f10c03af1",
+    "measures_96": "7d665efc-f6c3-4efc-81b9-c665dc9d2102",
+    "overheated": "aed3cec7-474f-41c3-9cb4-ab1625b90b45",
+    "stopped": "0bdd558a-b52e-46e2-b198-4fa717011bc5"
+  },
+  "triggers": {
+    "installation": "0a07df93-e92c-4c6e-bfe8-79458ce9be36",
+    "telemetry": "39158fd8-bc35-4a29-a48c-c8ee84bf27de",
+    "overheating": "c5f1ea9c-ba2d-44db-a527-7b7341a024fb",
+    "shutdown": "7ffabd95-f047-40b5-8464-95913778fa34"
+  }
+}

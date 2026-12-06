@@ -1,16 +1,12 @@
 import os
 from pathlib import Path
-from secrets import token_urlsafe
 import subprocess
 import sys
-from time import monotonic, sleep
 from uuid import uuid4
 
-from neo4j.exceptions import ClientError, ServiceUnavailable
+from neo4j.exceptions import ClientError
 import pytest
 
-from graph_neo4j.config import Neo4jSettings
-from graph_neo4j.connection import open_driver
 from graph_neo4j.schema import initialize_schema
 
 
@@ -35,40 +31,6 @@ RELATIONSHIP_ENDPOINTS = {
     "HAS_VERSION": ("Denotate", "Version"),
     "START_ACTION": ("Message", "Denotate"),
 }
-
-
-def docker(*args, **kwargs):
-    return subprocess.run(["docker", *args], check=True, capture_output=True, text=True, timeout=60, **kwargs).stdout
-
-
-@pytest.fixture(scope="module")
-def isolated_neo4j():
-    name = f"semantic-modeling-schema-test-{uuid4().hex[:12]}"
-    password = token_urlsafe(24)
-    container_id = docker(
-        "run", "--detach", "--rm", "--name", name,
-        "--tmpfs", "/data", "--tmpfs", "/logs",
-        "--publish", "127.0.0.1::7687", "--env", "NEO4J_AUTH",
-        "neo4j:5.26.34-community-ubi10",
-        env={**os.environ, "NEO4J_AUTH": f"neo4j/{password}"},
-    ).strip()
-    try:
-        address = docker("port", container_id, "7687/tcp").strip()
-        assert address.startswith("127.0.0.1:")
-        settings = Neo4jSettings(f"bolt://{address}", "neo4j", password, "neo4j")
-        with open_driver(settings) as driver:
-            deadline = monotonic() + 60
-            while True:
-                try:
-                    driver.verify_connectivity()
-                    break
-                except ServiceUnavailable:
-                    if monotonic() >= deadline:
-                        raise
-                    sleep(1)
-            yield settings, driver
-    finally:
-        docker("stop", container_id)
 
 
 def test_cli_initialization_is_repeatable_and_keeps_data(isolated_neo4j):

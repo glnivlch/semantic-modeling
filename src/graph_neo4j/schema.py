@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from neo4j import Driver
+from neo4j import Driver, Session
 
 from .connection import verify_server
 
@@ -51,14 +51,18 @@ def initialize_schema(driver: Driver, database: str) -> None:
         verify_server(session)
         for constraint in UNIQUE_CONSTRAINTS:
             session.run(constraint.statement).consume()
+        verify_schema(session)
 
-        records = session.run(
-            "CYPHER 5 SHOW CONSTRAINTS YIELD type, entityType, labelsOrTypes, properties"
-        )
-        actual = {
-            (row["type"], row["entityType"], tuple(row["labelsOrTypes"]), tuple(row["properties"]))
-            for row in records
-        }
+
+def verify_schema(session: Session) -> None:
+    """Проверить существующие ограничения без изменения схемы."""
+    records = session.run(
+        "CYPHER 5 SHOW CONSTRAINTS YIELD type, entityType, labelsOrTypes, properties"
+    )
+    actual = {
+        (row["type"], row["entityType"], tuple(row["labelsOrTypes"]), tuple(row["properties"]))
+        for row in records
+    }
 
     missing = [constraint.name for constraint in UNIQUE_CONSTRAINTS if constraint.signature not in actual]
     if missing:
