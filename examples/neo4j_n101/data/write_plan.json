@@ -1,0 +1,29 @@
+{
+  "kind": "write",
+  "runs": [
+    {"ref": "installation", "trigger_nodes": [{"temp": "pump"}]},
+    {"ref": "telemetry", "trigger_nodes": [{"temp": "sensor"}]},
+    {"ref": "overheating", "trigger_nodes": [{"temp": "motor"}]},
+    {"ref": "shutdown", "trigger_nodes": [{"temp": "pump"}]}
+  ],
+  "operations": [
+    {"op": "create_node", "run_ref": "installation", "temp": "pump", "name": "Насос Н-101", "properties": {"category": "Equipment", "source_key": "equipment:n101", "equipment_kind": "pump"}},
+    {"op": "create_node", "run_ref": "installation", "temp": "motor", "name": "Электродвигатель М-101", "properties": {"category": "Component", "source_key": "component:m101", "component_kind": "motor"}},
+    {"op": "create_node", "run_ref": "installation", "temp": "sensor", "name": "Датчик температуры Т-101", "properties": {"category": "Sensor", "source_key": "sensor:t101", "quantity": "temperature"}},
+    {"op": "create_node", "run_ref": "telemetry", "temp": "reading_95", "name": "Температура 95 °C", "properties": {"category": "Measurement", "source_key": "measurement:t001", "quantity": "temperature", "value": 95, "unit": "°C", "observed_at": "2026-11-10T10:00:00"}},
+    {"op": "create_node", "run_ref": "telemetry", "temp": "reading_96", "name": "Температура 96 °C", "properties": {"category": "Measurement", "source_key": "measurement:t002", "quantity": "temperature", "value": 96, "unit": "°C", "observed_at": "2026-11-10T10:01:00"}},
+    {"op": "create_node", "run_ref": "overheating", "temp": "overheat", "name": "Перегрев двигателя", "properties": {"category": "Event", "source_key": "event:overheat-001", "event_kind": "overheating"}},
+    {"op": "create_node", "run_ref": "shutdown", "temp": "stop", "name": "Остановка насоса", "properties": {"category": "Event", "source_key": "event:stop-001", "event_kind": "shutdown"}},
+    {"op": "create_edge", "run_ref": "installation", "ref": "component", "from": {"temp": "pump"}, "to": {"temp": "motor"}, "type": "STATE", "label": "содержит компонент", "properties": {"active": true}},
+    {"op": "create_edge", "run_ref": "installation", "ref": "installation", "from": {"temp": "sensor"}, "to": {"temp": "motor"}, "type": "STATE", "label": "установлен на", "properties": {"active": true, "start_date": "2026-11-01T09:00:00"}},
+    {"op": "create_edge", "run_ref": "installation", "ref": "monitoring", "from": {"temp": "sensor"}, "to": {"temp": "motor"}, "type": "STATE", "label": "контролирует температуру", "properties": {"active": true}},
+    {"op": "create_edge", "run_ref": "telemetry", "ref": "emitted_95", "from": {"temp": "sensor"}, "to": {"temp": "reading_95"}, "type": "EVENT", "label": "выдал показание", "properties": {"event_timestamp": "2026-11-10T10:00:00"}},
+    {"op": "create_edge", "run_ref": "telemetry", "ref": "measures_95", "from": {"temp": "reading_95"}, "to": {"temp": "motor"}, "type": "STATE", "label": "относится к объекту", "properties": {"active": true, "comment": "Постоянная атрибуция показания"}},
+    {"op": "create_edge", "run_ref": "telemetry", "ref": "emitted_96", "from": {"temp": "sensor"}, "to": {"temp": "reading_96"}, "type": "EVENT", "label": "выдал показание", "properties": {"event_timestamp": "2026-11-10T10:01:00"}},
+    {"op": "create_edge", "run_ref": "telemetry", "ref": "measures_96", "from": {"temp": "reading_96"}, "to": {"temp": "motor"}, "type": "STATE", "label": "относится к объекту", "properties": {"active": true, "comment": "Постоянная атрибуция показания"}},
+    {"op": "create_edge", "run_ref": "overheating", "ref": "overheated", "from": {"temp": "motor"}, "to": {"temp": "overheat"}, "type": "EVENT", "label": "перегрелся", "properties": {"event_timestamp": "2026-11-10T10:00:00"}},
+    {"op": "update_node", "run_ref": "overheating", "target": {"temp": "motor"}, "changes": {"status": "перегрет"}, "event_ref": "overheated"},
+    {"op": "create_edge", "run_ref": "shutdown", "ref": "stopped", "from": {"temp": "pump"}, "to": {"temp": "stop"}, "type": "EVENT", "label": "остановился", "properties": {"event_timestamp": "2026-11-10T10:02:00"}},
+    {"op": "update_node", "run_ref": "shutdown", "target": {"temp": "pump"}, "changes": {"status": "остановлен"}, "event_ref": "stopped"}
+  ]
+}
