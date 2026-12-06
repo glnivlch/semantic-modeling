@@ -36,6 +36,7 @@ class UniqueConstraint:
 UNIQUE_CONSTRAINTS = (
     UniqueConstraint("message_request_id_unique", "Message", "request_id"),
     UniqueConstraint("message_msg_id_unique", "Message", "msg_id"),
+    UniqueConstraint("message_no_unique", "Message", "message_no"),
     UniqueConstraint("denotate_id_unique", "Denotate", "id"),
     UniqueConstraint("version_id_unique", "Version", "version_id"),
     UniqueConstraint("event_id_unique", "EVENT", "event_id", relationship=True),
