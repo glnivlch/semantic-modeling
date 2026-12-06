@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 EXPECTED = {
     "message_request_id_unique": ("NODE", "Message", "request_id"),
     "message_msg_id_unique": ("NODE", "Message", "msg_id"),
+    "message_no_unique": ("NODE", "Message", "message_no"),
     "denotate_id_unique": ("NODE", "Denotate", "id"),
     "version_id_unique": ("NODE", "Version", "version_id"),
     "event_id_unique": ("RELATIONSHIP", "EVENT", "event_id"),
@@ -91,7 +92,7 @@ def test_duplicate_ids_are_rejected(initialized_neo4j, entity_type, label, prope
         source, target = RELATIONSHIP_ENDPOINTS[label]
         pattern = f"(:{source})-[:{label} {{{property_key}: $id}}]->(:{target})"
     query = f"CREATE {pattern}"
-    identifier = str(uuid4())
+    identifier = 42 if property_key == "message_no" else str(uuid4())
 
     with driver.session(database=settings.database) as session:
         session.run(query, id=identifier).consume()
