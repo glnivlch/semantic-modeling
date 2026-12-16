@@ -17,6 +17,7 @@ from .messages import (
     submission_timestamp,
 )
 from .schema import SchemaError, verify_schema
+from .snapshot import SnapshotChangedError, SnapshotIntegrityError, State, read_state
 
 
 MAX_NUMBER_ATTEMPTS = 16
@@ -35,6 +36,20 @@ class Neo4jGraphPort:
         self._driver = driver
         self._database = database
         self._schema_verified = False
+
+    def load_state(self) -> State | PortError:
+        """Прочитать согласованный граф и полную историю сообщений."""
+        try:
+            with self._driver.session(database=self._database, default_access_mode=READ_ACCESS) as session:
+                return read_state(session)
+        except SnapshotChangedError:
+            return {"code": "snapshot_unavailable", "message": "Граф изменялся во время загрузки. Повторите загрузку."}
+        except SnapshotIntegrityError:
+            return {"code": "snapshot_unavailable", "message": "Нарушена целостность сохранённого графа или истории."}
+        except (KeyError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
+            return {"code": "snapshot_unavailable", "message": "Данные Neo4j не соответствуют формату снимка."}
+        except (DriverError, Neo4jError, OSError):
+            return storage_unavailable()
 
     def find_message(self, request_id: str) -> Message | None | PortError:
         try:

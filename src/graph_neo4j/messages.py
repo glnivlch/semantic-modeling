@@ -1,22 +1,17 @@
 """Общая форма Message, поиск и запись внутри транзакции Neo4j."""
 
 from datetime import datetime
-from functools import cache
 import json
 from math import isfinite
-from pathlib import Path
 from typing import Literal, NotRequired, TypedDict
 from uuid import UUID, uuid4
 
-from jsonschema import Draft202012Validator, ValidationError
 from neo4j import Session, Transaction
-from neo4j.time import DateTime
 
+from .contract import validate_contract
+from .serialization import JsonValue, MAX_SAFE_INTEGER, serialize_local_datetime
 
-MAX_SAFE_INTEGER = 2**53 - 1
 MAX_ID_ATTEMPTS = 16
-CONTRACT_SCHEMA = Path(__file__).resolve().parents[2] / "docs" / "graph-contract.schema.json"
-type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]
 type ResultRow = dict[str, JsonValue]
 
 
@@ -71,28 +66,27 @@ def _safe_float(text: str) -> float:
     return value
 
 
-@cache
-def _contract_validator(definition: str) -> Draft202012Validator:
-    schema = json.loads(CONTRACT_SCHEMA.read_text(encoding="utf-8"))
-    return Draft202012Validator({**schema, "$ref": f"#/$defs/{definition}"})
-
-
-def _validate_contract(definition: str, value: object) -> None:
-    try:
-        _contract_validator(definition).validate(value)
-    except ValidationError:
-        raise ValueError(f"Invalid contract value: {definition}") from None
+def _unique_json_object(pairs: list[tuple[str, JsonValue]]) -> dict[str, JsonValue]:
+    result: dict[str, JsonValue] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate key in result_json")
+        result[key] = value
+    return result
 
 
 def _parse_result(value: str) -> Rows:
     if not isinstance(value, str):
         raise ValueError("Expected result_json string")
-    return json.loads(value, parse_int=_safe_integer, parse_float=_safe_float, parse_constant=_safe_float)
+    return json.loads(
+        value, parse_int=_safe_integer, parse_float=_safe_float, parse_constant=_safe_float,
+        object_pairs_hook=_unique_json_object,
+    )
 
 
 def decode_result(value: str) -> Rows:
     result = _parse_result(value)
-    _validate_contract("Rows", result)
+    validate_contract("Rows", result)
     return result
 
 
@@ -106,13 +100,7 @@ def encode_result(rows: list[ResultRow]) -> str:
 
 
 def decode_message(stored: dict) -> Message:
-    timestamp = stored["timestamp"]
-    if isinstance(timestamp, DateTime):
-        if timestamp.nanosecond:
-            raise ValueError("Unexpected message timestamp precision")
-        timestamp = timestamp.to_native()
-    if not isinstance(timestamp, datetime) or timestamp.tzinfo is not None or timestamp.microsecond:
-        raise ValueError("Expected a local message timestamp to the second")
+    timestamp = serialize_local_datetime(stored["timestamp"])
     if stored["kind"] not in ("action", "question") or stored["status"] != "ok":
         raise ValueError("Invalid saved message")
 
@@ -120,7 +108,7 @@ def decode_message(stored: dict) -> Message:
         "message_id": stored["msg_id"],
         "request_id": stored["request_id"],
         "message_no": stored["message_no"],
-        "timestamp": timestamp.isoformat(timespec="seconds"),
+        "timestamp": timestamp,
         "text": stored["text"],
         "kind": stored["kind"],
         "status": "ok",
@@ -131,7 +119,7 @@ def decode_message(stored: dict) -> Message:
         if not isinstance(answer, str) or not answer:
             raise ValueError("Invalid saved answer")
         message["response_text"] = answer
-    _validate_contract("Message", message)
+    validate_contract("Message", message)
     return message
 
 
