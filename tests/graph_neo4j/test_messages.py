@@ -27,7 +27,10 @@ def test_non_contract_values_cannot_be_encoded(value):
         encode_result([{"value": value}])
 
 
-@pytest.mark.parametrize("result_json", ['{"rows": [1]}', '{"rows": [{"value": NaN}]}', '{"x": []}'])
+@pytest.mark.parametrize("result_json", [
+    '{"rows": [1]}', '{"rows": [{"value": NaN}]}', '{"x": []}',
+    '{"rows": [], "rows": []}', '{"rows": [{"nested": {"a": 1, "a": 2}}]}',
+])
 def test_invalid_saved_result_cannot_be_restored(result_json):
     with pytest.raises(ValueError):
         decode_result(result_json)
