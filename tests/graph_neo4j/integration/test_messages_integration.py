@@ -10,7 +10,7 @@ from neo4j import Transaction
 from neo4j.exceptions import DriverError, IncompleteCommit
 import pytest
 
-from graph_neo4j import Neo4jGraphPort, messages, port
+from graph_neo4j import Neo4jGraphPort, message_write, write_ids
 from graph_neo4j.connection import open_driver
 from graph_neo4j.messages import insert_message, next_message_no, submission_timestamp
 from graph_neo4j.schema import initialize_schema
@@ -107,7 +107,7 @@ def test_rejects_uuid_collisions_with_nodes_and_relationships(store, monkeypatch
             node_id=str(node_id), edge_id=str(edge_id), other_id=str(uuid4()),
         ).consume()
     candidates = iter((UUID(original["request_id"]), node_id, edge_id, free_id))
-    monkeypatch.setattr(messages, "uuid4", lambda: next(candidates))
+    monkeypatch.setattr(write_ids, "uuid4", lambda: next(candidates))
 
     saved = graph.save_question(original, "Ответ", [])
 
@@ -148,7 +148,7 @@ def test_competing_writers_use_unique_request_ids_and_sequential_numbers(store, 
             barrier.wait()
         return number
 
-    monkeypatch.setattr(port, "next_message_no", competing_number)
+    monkeypatch.setattr(message_write, "next_message_no", competing_number)
 
     def write(item):
         with open_driver(settings) as separate_driver:
@@ -183,7 +183,7 @@ def test_fault_after_insert_rolls_back_whole_message(store, monkeypatch):
         raise DriverError("injected failure before commit")
 
     with monkeypatch.context() as patch:
-        patch.setattr(port, "insert_message", fail_after_insert)
+        patch.setattr(message_write, "insert_message", fail_after_insert)
         failure = graph.save_question(original, "Ответ", [{"count": 2}])
     assert failure["code"] == "storage_unavailable"
     assert "Транзакция отменена" in failure["message"]

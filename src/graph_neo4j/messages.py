@@ -4,14 +4,14 @@ from datetime import datetime
 import json
 from math import isfinite
 from typing import Literal, NotRequired, TypedDict
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from neo4j import Session, Transaction
 
 from .contract import validate_contract
 from .serialization import JsonValue, MAX_SAFE_INTEGER, serialize_local_datetime
+from .write_ids import WriteIds
 
-MAX_ID_ATTEMPTS = 16
 type ResultRow = dict[str, JsonValue]
 
 
@@ -144,26 +144,6 @@ def next_message_no(transaction: Transaction) -> int:
     return number
 
 
-def _allocate_message_id(transaction: Transaction, request_id: str) -> str:
-    for _ in range(MAX_ID_ATTEMPTS):
-        candidate = str(uuid4())
-        if candidate == request_id:
-            continue
-        used = transaction.run(
-            "RETURN EXISTS { MATCH (:Message {msg_id: $id}) } "
-            "OR EXISTS { MATCH (:Denotate {id: $id}) } "
-            "OR EXISTS { MATCH (:Version {version_id: $id}) } "
-            "OR EXISTS { MATCH ()-[:EVENT {event_id: $id}]->() } "
-            "OR EXISTS { MATCH ()-[:STATE {state_id: $id}]->() } "
-            "OR EXISTS { MATCH ()-[:HAS_VERSION {version_ref_id: $id}]->() } "
-            "OR EXISTS { MATCH ()-[:START_ACTION {start_action_id: $id}]->() } AS used",
-            id=candidate,
-        ).single(strict=True)["used"]
-        if not used:
-            return candidate
-    raise ValueError("Could not allocate a unique message ID")
-
-
 def insert_message(
     transaction: Transaction,
     submission: Submission,
@@ -175,7 +155,7 @@ def insert_message(
     response_text: str | None = None,
 ) -> Message:
     """Вставить сообщение в переданной транзакции и вернуть его контрактную форму."""
-    msg_id = _allocate_message_id(transaction, submission["request_id"])
+    msg_id = WriteIds(transaction).object_id(exclude=submission["request_id"])
     properties = {
         "msg_id": msg_id, "request_id": submission["request_id"], "message_no": message_no,
         "timestamp": timestamp, "text": submission["text"], "kind": kind,
@@ -186,5 +166,16 @@ def insert_message(
     record = transaction.run(
         "CREATE (m:Message) SET m = $properties RETURN properties(m) AS message",
         properties=properties,
+    ).single(strict=True)
+    return decode_message(record["message"])
+
+
+def finalize_action(transaction: Transaction, message: Message, rows: list[ResultRow]) -> Message:
+    if not rows:
+        raise ValueError("An action must have operation results")
+    record = transaction.run(
+        "MATCH (m:Message {msg_id: $id, kind: 'action'}) "
+        "SET m.result_json = $result RETURN properties(m) AS message",
+        id=message["message_id"], result=encode_result(rows),
     ).single(strict=True)
     return decode_message(record["message"])

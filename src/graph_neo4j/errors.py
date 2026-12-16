@@ -8,6 +8,10 @@ class PortError(TypedDict):
     message: str
 
 
+class InvalidWritePlan(ValueError):
+    """План нарушает правила записи ревизии 2."""
+
+
 def storage_unavailable(*, rolled_back: bool = False) -> PortError:
     return {
         "code": "storage_unavailable",

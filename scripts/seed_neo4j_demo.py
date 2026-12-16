@@ -11,10 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 from examples.neo4j_n101.input_data import load_input
-from examples.neo4j_n101.temporary_seed import DemoConflictError, seed_demo
+from examples.neo4j_n101.seed import DemoSeedError, seed_demo
 from graph_neo4j.config import ConfigError, load_settings
 from graph_neo4j.connection import ServerVersionError, open_driver
-from graph_neo4j.schema import SchemaError
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
         settings = load_settings()
         with open_driver(settings) as driver:
             created = seed_demo(driver, settings.database, example)
-    except (ConfigError, ServerVersionError, SchemaError, DemoConflictError) as error:
+    except (ConfigError, ServerVersionError, DemoSeedError) as error:
         print(error, file=sys.stderr)
         return 1
     except (DriverError, Neo4jError) as error:
