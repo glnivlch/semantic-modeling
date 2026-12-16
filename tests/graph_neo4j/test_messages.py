@@ -5,8 +5,9 @@ from uuid import uuid4
 from neo4j.exceptions import ConstraintError, IncompleteCommit, Neo4jError, ServiceUnavailable, TransactionError
 import pytest
 
-from graph_neo4j import Neo4jGraphPort, messages, port
+from graph_neo4j import Neo4jGraphPort, message_write
 from graph_neo4j.messages import decode_message, decode_result, encode_result
+from graph_neo4j.write_ids import MAX_ID_ATTEMPTS, WriteIds
 
 
 @pytest.fixture
@@ -75,10 +76,10 @@ def test_commit_error_is_classified_without_retry(monkeypatch, submission, error
     session = driver.session.return_value.__enter__.return_value
     transaction = session.begin_transaction.return_value
     transaction.commit.side_effect = error
-    monkeypatch.setattr(port, "verify_schema", lambda *_: None)
-    monkeypatch.setattr(port, "read_message", lambda *_: None)
-    monkeypatch.setattr(port, "next_message_no", lambda *_: 1)
-    monkeypatch.setattr(port, "insert_message", lambda *_, **__: {"unexpected": "success"})
+    monkeypatch.setattr(message_write, "verify_schema", lambda *_: None)
+    monkeypatch.setattr(message_write, "read_message", lambda *_: None)
+    monkeypatch.setattr(message_write, "next_message_no", lambda *_: 1)
+    monkeypatch.setattr(message_write, "insert_message", lambda *_, **__: {"unexpected": "success"})
 
     failure = Neo4jGraphPort(driver, "neo4j").save_question(submission, "Ответ", [])
 
@@ -106,16 +107,14 @@ def test_outdated_schema_blocks_write_before_transaction(submission):
     session.begin_transaction.assert_not_called()
 
 
-def test_uuid_candidates_are_bounded(monkeypatch, submission):
+def test_uuid_candidates_are_bounded(submission):
     transaction = MagicMock()
     transaction.run.return_value.single.return_value = {"used": True}
     generate = Mock(return_value=uuid4())
-    monkeypatch.setattr(messages, "uuid4", generate)
+    with pytest.raises(ValueError, match="unique application ID"):
+        WriteIds(transaction, generate=generate).object_id(exclude=submission["request_id"])
 
-    with pytest.raises(ValueError, match="unique message ID"):
-        messages._allocate_message_id(transaction, submission["request_id"])
-
-    assert generate.call_count == transaction.run.call_count == messages.MAX_ID_ATTEMPTS
+    assert generate.call_count == transaction.run.call_count == MAX_ID_ATTEMPTS
 
 
 def test_write_attempts_are_bounded_even_when_numbers_keep_colliding(monkeypatch, submission):
@@ -124,15 +123,15 @@ def test_write_attempts_are_bounded_even_when_numbers_keep_colliding(monkeypatch
     transaction = session.begin_transaction.return_value
     read = Mock(return_value=None)
     insert = Mock(side_effect=ConstraintError("number collision"))
-    monkeypatch.setattr(port, "verify_schema", Mock())
-    monkeypatch.setattr(port, "read_message", read)
-    monkeypatch.setattr(port, "next_message_no", Mock(side_effect=range(1, port.MAX_NUMBER_ATTEMPTS + 1)))
-    monkeypatch.setattr(port, "insert_message", insert)
+    monkeypatch.setattr(message_write, "verify_schema", Mock())
+    monkeypatch.setattr(message_write, "read_message", read)
+    monkeypatch.setattr(message_write, "next_message_no", Mock(side_effect=range(1, message_write.MAX_NUMBER_ATTEMPTS + 1)))
+    monkeypatch.setattr(message_write, "insert_message", insert)
 
     failure = Neo4jGraphPort(driver, "neo4j").save_question(submission, "Ответ", [])
 
     assert failure["code"] == "storage_unavailable"
-    assert insert.call_count == transaction.close.call_count == port.MAX_NUMBER_ATTEMPTS
+    assert insert.call_count == transaction.close.call_count == message_write.MAX_NUMBER_ATTEMPTS
     read.assert_called_with(session, submission["request_id"])
     transaction.commit.assert_not_called()
 
@@ -145,10 +144,10 @@ def test_session_close_failure_does_not_replace_commit_outcome(monkeypatch, subm
     transaction.commit.side_effect = commit_error
     context.__exit__.side_effect = ServiceUnavailable("connection closed")
     saved = {"message_id": str(uuid4())}
-    monkeypatch.setattr(port, "verify_schema", Mock())
-    monkeypatch.setattr(port, "read_message", Mock(return_value=None))
-    monkeypatch.setattr(port, "next_message_no", Mock(return_value=1))
-    monkeypatch.setattr(port, "insert_message", Mock(return_value=saved))
+    monkeypatch.setattr(message_write, "verify_schema", Mock())
+    monkeypatch.setattr(message_write, "read_message", Mock(return_value=None))
+    monkeypatch.setattr(message_write, "next_message_no", Mock(return_value=1))
+    monkeypatch.setattr(message_write, "insert_message", Mock(return_value=saved))
 
     result = Neo4jGraphPort(driver, "neo4j").save_question(submission, "Ответ", [])
 

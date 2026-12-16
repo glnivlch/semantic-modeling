@@ -1,0 +1,1194 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "type": "node",
+        "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+        "labels": [
+          "Denotate"
+        ],
+        "properties": {
+          "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+          "name": "Насос Н-101"
+        }
+      },
+      {
+        "type": "node",
+        "id": "469561a7-4c56-424a-9df8-3714df45e41a",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Equipment",
+          "source_key": "equipment:n101",
+          "equipment_kind": "pump",
+          "version_id": "469561a7-4c56-424a-9df8-3714df45e41a",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 1,
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+          "deleted": false
+        }
+      },
+      {
+        "type": "node",
+        "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "labels": [
+          "Denotate"
+        ],
+        "properties": {
+          "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+          "name": "Электродвигатель М-101"
+        }
+      },
+      {
+        "type": "node",
+        "id": "f02e3204-2173-471f-9bcd-22e9821737eb",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Component",
+          "source_key": "component:m101",
+          "component_kind": "motor",
+          "version_id": "f02e3204-2173-471f-9bcd-22e9821737eb",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 1,
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+          "deleted": false
+        }
+      },
+      {
+        "type": "node",
+        "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+        "labels": [
+          "Denotate"
+        ],
+        "properties": {
+          "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+          "name": "Датчик температуры Т-101"
+        }
+      },
+      {
+        "type": "node",
+        "id": "6f829d3b-84c0-4350-9cb8-299e6d7a6fa4",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Sensor",
+          "source_key": "sensor:t101",
+          "quantity": "temperature",
+          "version_id": "6f829d3b-84c0-4350-9cb8-299e6d7a6fa4",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 1,
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+          "deleted": false
+        }
+      },
+      {
+        "type": "node",
+        "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+        "labels": [
+          "Denotate"
+        ],
+        "properties": {
+          "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+          "name": "Температура 95 °C"
+        }
+      },
+      {
+        "type": "node",
+        "id": "fcee611f-0505-4b8a-b388-70bfb2a5097f",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Measurement",
+          "source_key": "measurement:t001",
+          "quantity": "temperature",
+          "value": 95,
+          "unit": "°C",
+          "observed_at": "2026-11-10T10:00:00",
+          "version_id": "fcee611f-0505-4b8a-b388-70bfb2a5097f",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 1,
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+          "deleted": false
+        }
+      },
+      {
+        "type": "node",
+        "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+        "labels": [
+          "Denotate"
+        ],
+        "properties": {
+          "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+          "name": "Температура 96 °C"
+        }
+      },
+      {
+        "type": "node",
+        "id": "1dbe0258-9f3b-4f9c-a9f8-a429ce6db7ab",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Measurement",
+          "source_key": "measurement:t002",
+          "quantity": "temperature",
+          "value": 96,
+          "unit": "°C",
+          "observed_at": "2026-11-10T10:01:00",
+          "version_id": "1dbe0258-9f3b-4f9c-a9f8-a429ce6db7ab",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 1,
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+          "deleted": false
+        }
+      },
+      {
+        "type": "node",
+        "id": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+        "labels": [
+          "Denotate"
+        ],
+        "properties": {
+          "id": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+          "name": "Перегрев двигателя"
+        }
+      },
+      {
+        "type": "node",
+        "id": "bfee9fa6-a647-4d2d-aedc-313159dbc340",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Event",
+          "source_key": "event:overheat-001",
+          "event_kind": "overheating",
+          "version_id": "bfee9fa6-a647-4d2d-aedc-313159dbc340",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 1,
+          "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4",
+          "deleted": false
+        }
+      },
+      {
+        "type": "node",
+        "id": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+        "labels": [
+          "Denotate"
+        ],
+        "properties": {
+          "id": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+          "name": "Остановка насоса"
+        }
+      },
+      {
+        "type": "node",
+        "id": "4df1c760-2ed5-409e-ab13-879def74af54",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Event",
+          "source_key": "event:stop-001",
+          "event_kind": "shutdown",
+          "version_id": "4df1c760-2ed5-409e-ab13-879def74af54",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 1,
+          "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028",
+          "deleted": false
+        }
+      },
+      {
+        "type": "node",
+        "id": "5425a1f9-1f8c-4cf4-bbb5-e23bc4d0adfd",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Component",
+          "source_key": "component:m101",
+          "component_kind": "motor",
+          "status": "перегрет",
+          "version_id": "5425a1f9-1f8c-4cf4-bbb5-e23bc4d0adfd",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 2,
+          "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4",
+          "deleted": false,
+          "event_id": "aed3cec7-474f-41c3-9cb4-ab1625b90b45"
+        }
+      },
+      {
+        "type": "node",
+        "id": "b3aa6974-a681-47ea-b1fe-c17f29e3d3bf",
+        "labels": [
+          "Version"
+        ],
+        "properties": {
+          "category": "Equipment",
+          "source_key": "equipment:n101",
+          "equipment_kind": "pump",
+          "status": "остановлен",
+          "version_id": "b3aa6974-a681-47ea-b1fe-c17f29e3d3bf",
+          "timestamp": "2026-11-10T10:03:00",
+          "version_no": 2,
+          "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028",
+          "deleted": false,
+          "event_id": "0bdd558a-b52e-46e2-b198-4fa717011bc5"
+        }
+      },
+      {
+        "type": "node",
+        "id": "528ef214-0704-4567-97ae-8702d7bf687b",
+        "labels": [
+          "Message"
+        ],
+        "properties": {
+          "msg_id": "528ef214-0704-4567-97ae-8702d7bf687b",
+          "kind": "action",
+          "text": "Учебный журнал Н-101, внесён 10.11.2026 в 10:03 по местному времени (+05:00). Насос Н-101 содержит электродвигатель М-101. Датчик температуры Т-101 установлен на этом двигателе с 01.11.2026 09:00 и контролирует его температуру. 10.11.2026 в 10:00 датчик выдал 95 °C, в 10:01 — 96 °C. Оба показания относятся к М-101. В 10:00 зафиксирован перегрев М-101, в 10:02 — остановка Н-101. Причина остановки в исходных данных не указана.",
+          "timestamp": "2026-11-10T10:03:00"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "type": "relationship",
+        "id": "522b6431-1282-4715-82a6-e4a95fe5e485",
+        "relationship_type": "HAS_VERSION",
+        "from": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+        "to": "469561a7-4c56-424a-9df8-3714df45e41a",
+        "properties": {
+          "version_ref_id": "522b6431-1282-4715-82a6-e4a95fe5e485",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "b32c3100-157d-4f92-86fe-5f68f1f65570",
+        "relationship_type": "HAS_VERSION",
+        "from": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "to": "f02e3204-2173-471f-9bcd-22e9821737eb",
+        "properties": {
+          "version_ref_id": "b32c3100-157d-4f92-86fe-5f68f1f65570",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "81072f59-9b5c-4dd1-89f7-a31109049625",
+        "relationship_type": "HAS_VERSION",
+        "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+        "to": "6f829d3b-84c0-4350-9cb8-299e6d7a6fa4",
+        "properties": {
+          "version_ref_id": "81072f59-9b5c-4dd1-89f7-a31109049625",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "763e8eeb-5681-44df-a625-5519f1cb3e14",
+        "relationship_type": "HAS_VERSION",
+        "from": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+        "to": "fcee611f-0505-4b8a-b388-70bfb2a5097f",
+        "properties": {
+          "version_ref_id": "763e8eeb-5681-44df-a625-5519f1cb3e14",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "79f5de40-1352-4b97-a378-9ed4914d1449",
+        "relationship_type": "HAS_VERSION",
+        "from": "a746e0f7-14d5-4938-9416-b5525d536f63",
+        "to": "1dbe0258-9f3b-4f9c-a9f8-a429ce6db7ab",
+        "properties": {
+          "version_ref_id": "79f5de40-1352-4b97-a378-9ed4914d1449",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "156dd60d-5b3b-451f-948f-b21748493111",
+        "relationship_type": "HAS_VERSION",
+        "from": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+        "to": "bfee9fa6-a647-4d2d-aedc-313159dbc340",
+        "properties": {
+          "version_ref_id": "156dd60d-5b3b-451f-948f-b21748493111",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "916475a3-5cf4-43c2-bd6e-e175d67ba381",
+        "relationship_type": "HAS_VERSION",
+        "from": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+        "to": "4df1c760-2ed5-409e-ab13-879def74af54",
+        "properties": {
+          "version_ref_id": "916475a3-5cf4-43c2-bd6e-e175d67ba381",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "81267c9a-366d-4584-a22c-266e9404a564",
+        "relationship_type": "STATE",
+        "from": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+        "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "properties": {
+          "state_id": "81267c9a-366d-4584-a22c-266e9404a564",
+          "label": "содержит компонент",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+          "active": true
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "7cf20644-f76c-4a6d-b25f-95cdef41e663",
+        "relationship_type": "STATE",
+        "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+        "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "properties": {
+          "state_id": "7cf20644-f76c-4a6d-b25f-95cdef41e663",
+          "label": "установлен на",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+          "active": true,
+          "start_date": "2026-11-01T09:00:00"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "1f6a478a-4288-4bbf-8e7e-70a8749beb89",
+        "relationship_type": "STATE",
+        "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+        "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "properties": {
+          "state_id": "1f6a478a-4288-4bbf-8e7e-70a8749beb89",
+          "label": "контролирует температуру",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+          "active": true
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "992a6e69-4da1-4215-b80d-c517af87f3e8",
+        "relationship_type": "EVENT",
+        "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+        "to": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+        "properties": {
+          "event_id": "992a6e69-4da1-4215-b80d-c517af87f3e8",
+          "label": "выдал показание",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+          "event_timestamp": "2026-11-10T10:00:00",
+          "event_time_source": "explicit"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "3ee16650-2bd6-4f63-95ee-db4e95e19189",
+        "relationship_type": "STATE",
+        "from": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+        "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "properties": {
+          "state_id": "3ee16650-2bd6-4f63-95ee-db4e95e19189",
+          "label": "относится к объекту",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+          "active": true,
+          "comment": "Постоянная атрибуция показания"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "24ac583c-250f-48a0-b93c-6f0f10c03af1",
+        "relationship_type": "EVENT",
+        "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+        "to": "a746e0f7-14d5-4938-9416-b5525d536f63",
+        "properties": {
+          "event_id": "24ac583c-250f-48a0-b93c-6f0f10c03af1",
+          "label": "выдал показание",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+          "event_timestamp": "2026-11-10T10:01:00",
+          "event_time_source": "explicit"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "7d665efc-f6c3-4efc-81b9-c665dc9d2102",
+        "relationship_type": "STATE",
+        "from": "a746e0f7-14d5-4938-9416-b5525d536f63",
+        "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "properties": {
+          "state_id": "7d665efc-f6c3-4efc-81b9-c665dc9d2102",
+          "label": "относится к объекту",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+          "active": true,
+          "comment": "Постоянная атрибуция показания"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "aed3cec7-474f-41c3-9cb4-ab1625b90b45",
+        "relationship_type": "EVENT",
+        "from": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "to": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+        "properties": {
+          "event_id": "aed3cec7-474f-41c3-9cb4-ab1625b90b45",
+          "label": "перегрелся",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4",
+          "event_timestamp": "2026-11-10T10:00:00",
+          "event_time_source": "explicit"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "04f9d08e-fc5a-4ea1-bda4-48bdf96731d6",
+        "relationship_type": "HAS_VERSION",
+        "from": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "to": "5425a1f9-1f8c-4cf4-bbb5-e23bc4d0adfd",
+        "properties": {
+          "version_ref_id": "04f9d08e-fc5a-4ea1-bda4-48bdf96731d6",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "0bdd558a-b52e-46e2-b198-4fa717011bc5",
+        "relationship_type": "EVENT",
+        "from": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+        "to": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+        "properties": {
+          "event_id": "0bdd558a-b52e-46e2-b198-4fa717011bc5",
+          "label": "остановился",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028",
+          "event_timestamp": "2026-11-10T10:02:00",
+          "event_time_source": "explicit"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "087ad696-78ce-4088-b405-7559bc5c2dc5",
+        "relationship_type": "HAS_VERSION",
+        "from": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+        "to": "b3aa6974-a681-47ea-b1fe-c17f29e3d3bf",
+        "properties": {
+          "version_ref_id": "087ad696-78ce-4088-b405-7559bc5c2dc5",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "0a07df93-e92c-4c6e-bfe8-79458ce9be36",
+        "relationship_type": "START_ACTION",
+        "from": "528ef214-0704-4567-97ae-8702d7bf687b",
+        "to": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+        "properties": {
+          "start_action_id": "0a07df93-e92c-4c6e-bfe8-79458ce9be36",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "39158fd8-bc35-4a29-a48c-c8ee84bf27de",
+        "relationship_type": "START_ACTION",
+        "from": "528ef214-0704-4567-97ae-8702d7bf687b",
+        "to": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+        "properties": {
+          "start_action_id": "39158fd8-bc35-4a29-a48c-c8ee84bf27de",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "c5f1ea9c-ba2d-44db-a527-7b7341a024fb",
+        "relationship_type": "START_ACTION",
+        "from": "528ef214-0704-4567-97ae-8702d7bf687b",
+        "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+        "properties": {
+          "start_action_id": "c5f1ea9c-ba2d-44db-a527-7b7341a024fb",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4"
+        }
+      },
+      {
+        "type": "relationship",
+        "id": "7ffabd95-f047-40b5-8464-95913778fa34",
+        "relationship_type": "START_ACTION",
+        "from": "528ef214-0704-4567-97ae-8702d7bf687b",
+        "to": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+        "properties": {
+          "start_action_id": "7ffabd95-f047-40b5-8464-95913778fa34",
+          "timestamp": "2026-11-10T10:03:00",
+          "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028"
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "message_id": "528ef214-0704-4567-97ae-8702d7bf687b",
+      "request_id": "548c0cab-a607-4dcd-afae-712c10c4df99",
+      "message_no": 1,
+      "timestamp": "2026-11-10T10:03:00",
+      "text": "Учебный журнал Н-101, внесён 10.11.2026 в 10:03 по местному времени (+05:00). Насос Н-101 содержит электродвигатель М-101. Датчик температуры Т-101 установлен на этом двигателе с 01.11.2026 09:00 и контролирует его температуру. 10.11.2026 в 10:00 датчик выдал 95 °C, в 10:01 — 96 °C. Оба показания относятся к М-101. В 10:00 зафиксирован перегрев М-101, в 10:02 — остановка Н-101. Причина остановки в исходных данных не указана.",
+      "kind": "action",
+      "status": "ok",
+      "result": {
+        "rows": [
+          {
+            "node": {
+              "type": "node",
+              "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+                "name": "Насос Н-101"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "469561a7-4c56-424a-9df8-3714df45e41a",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Equipment",
+                "source_key": "equipment:n101",
+                "equipment_kind": "pump",
+                "version_id": "469561a7-4c56-424a-9df8-3714df45e41a",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 1,
+                "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+                "deleted": false
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "f02e3204-2173-471f-9bcd-22e9821737eb",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Component",
+                "source_key": "component:m101",
+                "component_kind": "motor",
+                "version_id": "f02e3204-2173-471f-9bcd-22e9821737eb",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 1,
+                "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+                "deleted": false
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+                "name": "Датчик температуры Т-101"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "6f829d3b-84c0-4350-9cb8-299e6d7a6fa4",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Sensor",
+                "source_key": "sensor:t101",
+                "quantity": "temperature",
+                "version_id": "6f829d3b-84c0-4350-9cb8-299e6d7a6fa4",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 1,
+                "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+                "deleted": false
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+                "name": "Температура 95 °C"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "fcee611f-0505-4b8a-b388-70bfb2a5097f",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Measurement",
+                "source_key": "measurement:t001",
+                "quantity": "temperature",
+                "value": 95,
+                "unit": "°C",
+                "observed_at": "2026-11-10T10:00:00",
+                "version_id": "fcee611f-0505-4b8a-b388-70bfb2a5097f",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 1,
+                "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+                "deleted": false
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+                "name": "Температура 96 °C"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "1dbe0258-9f3b-4f9c-a9f8-a429ce6db7ab",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Measurement",
+                "source_key": "measurement:t002",
+                "quantity": "temperature",
+                "value": 96,
+                "unit": "°C",
+                "observed_at": "2026-11-10T10:01:00",
+                "version_id": "1dbe0258-9f3b-4f9c-a9f8-a429ce6db7ab",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 1,
+                "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+                "deleted": false
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+                "name": "Перегрев двигателя"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "bfee9fa6-a647-4d2d-aedc-313159dbc340",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Event",
+                "source_key": "event:overheat-001",
+                "event_kind": "overheating",
+                "version_id": "bfee9fa6-a647-4d2d-aedc-313159dbc340",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 1,
+                "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4",
+                "deleted": false
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+                "name": "Остановка насоса"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "4df1c760-2ed5-409e-ab13-879def74af54",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Event",
+                "source_key": "event:stop-001",
+                "event_kind": "shutdown",
+                "version_id": "4df1c760-2ed5-409e-ab13-879def74af54",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 1,
+                "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028",
+                "deleted": false
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+                "name": "Насос Н-101"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "81267c9a-366d-4584-a22c-266e9404a564",
+              "relationship_type": "STATE",
+              "from": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+              "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "properties": {
+                "state_id": "81267c9a-366d-4584-a22c-266e9404a564",
+                "label": "содержит компонент",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+                "active": true
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+                "name": "Датчик температуры Т-101"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "7cf20644-f76c-4a6d-b25f-95cdef41e663",
+              "relationship_type": "STATE",
+              "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "properties": {
+                "state_id": "7cf20644-f76c-4a6d-b25f-95cdef41e663",
+                "label": "установлен на",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+                "active": true,
+                "start_date": "2026-11-01T09:00:00"
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+                "name": "Датчик температуры Т-101"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "1f6a478a-4288-4bbf-8e7e-70a8749beb89",
+              "relationship_type": "STATE",
+              "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "properties": {
+                "state_id": "1f6a478a-4288-4bbf-8e7e-70a8749beb89",
+                "label": "контролирует температуру",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "aff39c92-15eb-4d9c-b5be-71ba5ccac063",
+                "active": true
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+                "name": "Датчик температуры Т-101"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "992a6e69-4da1-4215-b80d-c517af87f3e8",
+              "relationship_type": "EVENT",
+              "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "to": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+              "properties": {
+                "event_id": "992a6e69-4da1-4215-b80d-c517af87f3e8",
+                "label": "выдал показание",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+                "event_timestamp": "2026-11-10T10:00:00",
+                "event_time_source": "explicit"
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+                "name": "Температура 95 °C"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+                "name": "Температура 95 °C"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "3ee16650-2bd6-4f63-95ee-db4e95e19189",
+              "relationship_type": "STATE",
+              "from": "fd7334d0-9f65-434a-89bc-fd9b08755d3d",
+              "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "properties": {
+                "state_id": "3ee16650-2bd6-4f63-95ee-db4e95e19189",
+                "label": "относится к объекту",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+                "active": true,
+                "comment": "Постоянная атрибуция показания"
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+                "name": "Датчик температуры Т-101"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "24ac583c-250f-48a0-b93c-6f0f10c03af1",
+              "relationship_type": "EVENT",
+              "from": "92ce9010-7683-466e-a6ee-519582c7f3ea",
+              "to": "a746e0f7-14d5-4938-9416-b5525d536f63",
+              "properties": {
+                "event_id": "24ac583c-250f-48a0-b93c-6f0f10c03af1",
+                "label": "выдал показание",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+                "event_timestamp": "2026-11-10T10:01:00",
+                "event_time_source": "explicit"
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+                "name": "Температура 96 °C"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a746e0f7-14d5-4938-9416-b5525d536f63",
+                "name": "Температура 96 °C"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "7d665efc-f6c3-4efc-81b9-c665dc9d2102",
+              "relationship_type": "STATE",
+              "from": "a746e0f7-14d5-4938-9416-b5525d536f63",
+              "to": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "properties": {
+                "state_id": "7d665efc-f6c3-4efc-81b9-c665dc9d2102",
+                "label": "относится к объекту",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "2fae24a3-dd11-4d30-84d8-15c3712409b2",
+                "active": true,
+                "comment": "Постоянная атрибуция показания"
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "aed3cec7-474f-41c3-9cb4-ab1625b90b45",
+              "relationship_type": "EVENT",
+              "from": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "to": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+              "properties": {
+                "event_id": "aed3cec7-474f-41c3-9cb4-ab1625b90b45",
+                "label": "перегрелся",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4",
+                "event_timestamp": "2026-11-10T10:00:00",
+                "event_time_source": "explicit"
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a10e6227-3aaa-4e24-9e81-f14a919f9706",
+                "name": "Перегрев двигателя"
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a47e4af3-23af-4304-898e-1a1569cf2f52",
+                "name": "Электродвигатель М-101"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "5425a1f9-1f8c-4cf4-bbb5-e23bc4d0adfd",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Component",
+                "source_key": "component:m101",
+                "component_kind": "motor",
+                "status": "перегрет",
+                "version_id": "5425a1f9-1f8c-4cf4-bbb5-e23bc4d0adfd",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 2,
+                "run_id": "a940e314-088c-47a0-a0a2-6e03f888a8d4",
+                "deleted": false,
+                "event_id": "aed3cec7-474f-41c3-9cb4-ab1625b90b45"
+              }
+            }
+          },
+          {
+            "source": {
+              "type": "node",
+              "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+                "name": "Насос Н-101"
+              }
+            },
+            "edge": {
+              "type": "relationship",
+              "id": "0bdd558a-b52e-46e2-b198-4fa717011bc5",
+              "relationship_type": "EVENT",
+              "from": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+              "to": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+              "properties": {
+                "event_id": "0bdd558a-b52e-46e2-b198-4fa717011bc5",
+                "label": "остановился",
+                "timestamp": "2026-11-10T10:03:00",
+                "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028",
+                "event_timestamp": "2026-11-10T10:02:00",
+                "event_time_source": "explicit"
+              }
+            },
+            "target": {
+              "type": "node",
+              "id": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "a524e124-34bd-4741-b499-42baf9e4fd4f",
+                "name": "Остановка насоса"
+              }
+            }
+          },
+          {
+            "node": {
+              "type": "node",
+              "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+              "labels": [
+                "Denotate"
+              ],
+              "properties": {
+                "id": "b30301a1-e96a-4283-8788-cde9e2ade4db",
+                "name": "Насос Н-101"
+              }
+            },
+            "version": {
+              "type": "node",
+              "id": "b3aa6974-a681-47ea-b1fe-c17f29e3d3bf",
+              "labels": [
+                "Version"
+              ],
+              "properties": {
+                "category": "Equipment",
+                "source_key": "equipment:n101",
+                "equipment_kind": "pump",
+                "status": "остановлен",
+                "version_id": "b3aa6974-a681-47ea-b1fe-c17f29e3d3bf",
+                "timestamp": "2026-11-10T10:03:00",
+                "version_no": 2,
+                "run_id": "97cfa8b6-16d6-4631-aef3-ee59b5106028",
+                "deleted": false,
+                "event_id": "0bdd558a-b52e-46e2-b198-4fa717011bc5"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

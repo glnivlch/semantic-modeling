@@ -39,7 +39,8 @@ def docker(*args, **kwargs):
 @contextmanager
 def _isolated_neo4j():
     name = f"semantic-modeling-neo4j-test-{uuid4().hex[:12]}"
-    password = token_urlsafe(24)
+    # Образ передаёт пароль в CLI Neo4j. Ведущий дефис воспринимается как флаг.
+    password = "test_" + token_urlsafe(24)
     container_id = docker(
         "run", "--detach", "--rm", "--name", name,
         "--tmpfs", "/data", "--tmpfs", "/logs",

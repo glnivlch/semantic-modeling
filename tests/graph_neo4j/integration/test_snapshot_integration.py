@@ -8,7 +8,8 @@ from neo4j import Transaction
 import pytest
 
 from examples.neo4j_n101.input_data import load_input
-from examples.neo4j_n101.materialize import materialize
+from examples.neo4j_n101.materialize import load_reference
+from examples.neo4j_n101.seed import matches_demo
 from graph_neo4j import Neo4jGraphPort, snapshot
 from graph_neo4j.connection import open_driver
 from graph_neo4j.schema import initialize_schema
@@ -49,8 +50,10 @@ def test_loads_empty_and_full_n101_with_history_after_reconnect(fresh_neo4j, run
     result = run_demo_cli(settings)
     assert result.returncode == 0, result.stderr
 
-    example = load_input()
-    expected = materialize(example)
+    expected = port.load_state()
+    assert matches_demo(expected, load_reference())
+    seeded = port.find_message(load_input().submission["request_id"])
+    assert expected["history"] == [seeded]
     question = {
         "request_id": str(uuid4()), "text": "Сколько измерений?", "client_timestamp": "2026-11-10T10:04:00",
     }
@@ -60,13 +63,12 @@ def test_loads_empty_and_full_n101_with_history_after_reconnect(fresh_neo4j, run
     before = _raw_state(driver, settings.database)
 
     actual = port.load_state()
-    assert actual["history"] == [expected.message, saved, saved_earlier]
+    assert actual["history"] == [seeded, saved, saved_earlier]
     assert [message["message_no"] for message in actual["history"]] == [1, 2, 3]
     assert saved["response_text"] == "Два измерения."
     assert saved["result"] == {"rows": [{"count": 2}]}
     assert saved_earlier["result"] == {"rows": []}
-    for collection in ("nodes", "relationships"):
-        assert actual["graph"][collection] == sorted(expected.graph[collection], key=lambda item: item["id"])
+    assert actual["graph"] == expected["graph"]
 
     graph = actual["graph"]
     ids = {node["id"] for node in graph["nodes"]}
@@ -154,6 +156,7 @@ def test_reports_corrupt_history_and_graph_links(fresh_neo4j, run_demo_cli):
     result = run_demo_cli(settings)
     assert result.returncode == 0, result.stderr
     port = Neo4jGraphPort(driver, settings.database)
+    good = port.find_message(load_input().submission["request_id"])["result"]
 
     with driver.session(database=settings.database) as session:
         session.run("MATCH (m:Message) SET m.result_json = '{invalid}'").consume()
@@ -161,7 +164,6 @@ def test_reports_corrupt_history_and_graph_links(fresh_neo4j, run_demo_cli):
         assert error["code"] == "snapshot_unavailable"
         assert "формату" in error["message"]
 
-        good = materialize(load_input()).message["result"]
         session.run("MATCH (m:Message) SET m.result_json = $result", result=json.dumps(good)).consume()
         session.run(
             "MATCH ()-[r:STATE]->() WITH r ORDER BY r.state_id LIMIT 1 SET r.active = false "
