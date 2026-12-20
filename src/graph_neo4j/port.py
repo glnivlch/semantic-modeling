@@ -9,11 +9,13 @@ from .message_write import MessageWriter
 from .messages import (
     Message,
     ResultRow,
+    Rows,
     Submission,
     encode_result,
     read_message,
     submission_timestamp,
 )
+from .read import execute_read
 from .snapshot import SnapshotChangedError, SnapshotIntegrityError, State, read_state
 from .write import execute_operation, write_action_sources
 from .write_plan import WritePlan
@@ -48,6 +50,10 @@ class Neo4jGraphPort:
                 return read_message(session, request_id)
         except (DriverError, Neo4jError, OSError, KeyError, TypeError, ValueError, RecursionError):
             return storage_unavailable()
+
+    def execute_read(self, read: object) -> Rows | PortError:
+        """Выполнить один проверенный запрос чтения."""
+        return execute_read(self._driver, self._database, read)
 
     def save_question(self, submission: Submission, answer: str, rows: list[ResultRow]) -> Message | PortError:
         try:

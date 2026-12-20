@@ -1,0 +1,126 @@
+// Подмножество Cypher 5 для одного запроса чтения.
+start: query ";"?
+query: read_clause* return_clause
+?read_clause: match_clause | unwind_clause | with_clause
+match_clause: _OPTIONAL? _MATCH pattern ("," pattern)* where_clause?
+unwind_clause: _UNWIND expr _AS name
+with_clause: _WITH projection where_clause?
+return_clause: _RETURN projection
+projection: DISTINCT? projection_item ("," projection_item)* order_clause? skip_clause? limit_clause?
+?projection_item: "*" | expr (_AS name)?
+where_clause: _WHERE expr
+order_clause: _ORDER _BY order_item ("," order_item)*
+order_item: expr (_ASC | _ASCENDING | _DESC | _DESCENDING)?
+skip_clause: _SKIP expr
+limit_clause: _LIMIT expr
+
+pattern: (name "=")? path
+path: component path_tail*
+?component: node | quantified_group
+?path_tail: edge node -> path_step
+          | component
+quantified_group: "(" path ")" quantifier
+node: "(" name? (":" name)* map_literal? ")"
+edge: "<" "-" detail? "-" quantifier?
+    | "-" detail? "-" ">"? quantifier?
+detail: "[" name? (":" name ("|" ":"? name)*)? legacy_length? map_literal? "]"
+legacy_length: "*" UINT           -> exact_length
+             | "*" UINT? ".." UINT -> bounded_length
+             | "*" (UINT? "..")?  -> open_length
+quantifier: "{" UINT "}"           -> exact_length
+          | "{" UINT? "," UINT "}" -> bounded_length
+          | "{" UINT? "," "}"      -> open_length
+          | "+"                     -> open_length
+          | "*"                     -> open_length
+
+?expr: disjunction
+?disjunction: exclusive (_OR exclusive)*
+?exclusive: conjunction (_XOR conjunction)*
+?conjunction: negation (_AND negation)*
+?negation: _NOT negation | comparison
+?comparison: addition predicate*
+?predicate: ("=" | "<>" | "<=" | ">=" | "<" | ">" | _IN) addition
+          | (STARTS _WITH | ENDS _WITH | _CONTAINS) addition
+          | _IS _NOT? (_NULL | "::" type_spec | _TYPED type_spec)
+?type_spec: type_atom (_NOT _NULL)? ("|" type_atom (_NOT _NULL)?)*
+?type_atom: (NAME | LIST_PREDICATE) -> scalar_type
+          | _NULL
+          | TYPE_LIST "<" type_spec ">"
+          | (_LOCAL | _ZONED) NAME -> temporal_type
+?addition: product (("+" | "-") product)*
+?product: power (("*" | "/" | "%") power)*
+?power: signed ("^" signed)*
+?signed: ("+" | "-") signed | postfix
+?postfix: primary trailer*
+?primary: named_expression | atom
+named_expression: name
+?trailer: "." name -> property_access
+        | "[" expr? ".." expr? "]" -> slice_access
+        | "[" expr "]" -> index_access
+        | ":" name -> label_test
+        | function_arguments
+?atom: parameter | FLOAT | UINT | STRING | _TRUE | _FALSE | _NULL
+     | "[" [expr ("," expr)*] "]"
+     | "(" expr ")" -> parenthesized
+     | map_literal | case_expr | exists_expr | list_predicate
+parameter: PARAM
+case_expr: _CASE expr? (_WHEN expr _THEN expr)+ (_ELSE expr)? _END
+exists_expr: _EXISTS "{" match_clause read_clause* return_clause? "}"
+list_predicate: LIST_PREDICATE "(" name _IN expr _WHERE expr ")"
+function_arguments: "(" [star_arg | (DISTINCT? expr ("," expr)*)] ")"
+star_arg: "*"
+map_literal: "{" [map_entry ("," map_entry)*] "}"
+map_entry: name ":" expr
+?name: NAME | QNAME | STARTS | ENDS | TYPE_LIST
+
+LIST_PREDICATE.2: /(?ai:all|any|none|single)(?![A-Za-z0-9_])/
+DISTINCT.2: /(?ai:distinct)(?![A-Za-z0-9_])/
+TYPE_LIST.2: /(?ai:list)(?![A-Za-z0-9_])/
+NAME: /[A-Za-z_][A-Za-z_0-9]*/
+QNAME: /`(?>[^\x00-\x1f\x7f\\`]|``)*`/
+PARAM: /\$(?:[A-Za-z_][A-Za-z_0-9]*|`(?>[^\x00-\x1f\x7f\\`]|``)*`)/
+UINT: /[0-9]+/
+FLOAT.1: /(?:[0-9]+\.(?!\.)[0-9]+|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+/
+STRING: /'(?:[^'\\\x00-\x1f]|\\['"\\bfnrt])*'|"(?:[^"\\\x00-\x1f]|\\['"\\bfnrt])*"/
+LINE_COMMENT.3: /\/\/[^\r\n]*/
+BLOCK_COMMENT.3: /\/\*(?:[^*\/]|\/(?!\*)|\*(?!\/))*\*\//
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
+%ignore /[ \t\r\n]+/
+
+_OPTIONAL.2: /(?ai:optional)(?![A-Za-z0-9_])/
+_MATCH.2: /(?ai:match)(?![A-Za-z0-9_])/
+_UNWIND.2: /(?ai:unwind)(?![A-Za-z0-9_])/
+_AS.2: /(?ai:as)(?![A-Za-z0-9_])/
+_WITH.2: /(?ai:with)(?![A-Za-z0-9_])/
+_RETURN.2: /(?ai:return)(?![A-Za-z0-9_])/
+_WHERE.2: /(?ai:where)(?![A-Za-z0-9_])/
+_ORDER.2: /(?ai:order)(?![A-Za-z0-9_])/
+_BY.2: /(?ai:by)(?![A-Za-z0-9_])/
+_ASC.2: /(?ai:asc)(?![A-Za-z0-9_])/
+_ASCENDING.2: /(?ai:ascending)(?![A-Za-z0-9_])/
+_DESC.2: /(?ai:desc)(?![A-Za-z0-9_])/
+_DESCENDING.2: /(?ai:descending)(?![A-Za-z0-9_])/
+_SKIP.2: /(?ai:skip)(?![A-Za-z0-9_])/
+_LIMIT.2: /(?ai:limit)(?![A-Za-z0-9_])/
+_OR.2: /(?ai:or)(?![A-Za-z0-9_])/
+_XOR.2: /(?ai:xor)(?![A-Za-z0-9_])/
+_AND.2: /(?ai:and)(?![A-Za-z0-9_])/
+_NOT.2: /(?ai:not)(?![A-Za-z0-9_])/
+_IN.2: /(?ai:in)(?![A-Za-z0-9_])/
+STARTS.2: /(?ai:starts)(?![A-Za-z0-9_])/
+ENDS.2: /(?ai:ends)(?![A-Za-z0-9_])/
+_CONTAINS.2: /(?ai:contains)(?![A-Za-z0-9_])/
+_IS.2: /(?ai:is)(?![A-Za-z0-9_])/
+_NULL.2: /(?ai:null)(?![A-Za-z0-9_])/
+_TYPED.2: /(?ai:typed)(?![A-Za-z0-9_])/
+_LOCAL.2: /(?ai:local)(?![A-Za-z0-9_])/
+_ZONED.2: /(?ai:zoned)(?![A-Za-z0-9_])/
+_TRUE.2: /(?ai:true)(?![A-Za-z0-9_])/
+_FALSE.2: /(?ai:false)(?![A-Za-z0-9_])/
+_CASE.2: /(?ai:case)(?![A-Za-z0-9_])/
+_WHEN.2: /(?ai:when)(?![A-Za-z0-9_])/
+_THEN.2: /(?ai:then)(?![A-Za-z0-9_])/
+_ELSE.2: /(?ai:else)(?![A-Za-z0-9_])/
+_END.2: /(?ai:end)(?![A-Za-z0-9_])/
+_EXISTS.2: /(?ai:exists)(?![A-Za-z0-9_])/
