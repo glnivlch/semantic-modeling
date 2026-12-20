@@ -12,6 +12,7 @@ MAX_SAFE_INTEGER = 2**53 - 1
 type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]
 
 NODE_ID_KEYS = {"Denotate": "id", "Version": "version_id", "Message": "msg_id"}
+MESSAGE_NODE_KEYS = ("msg_id", "kind", "text", "timestamp")
 RELATIONSHIP_ID_KEYS = {
     "EVENT": "event_id", "STATE": "state_id", "HAS_VERSION": "version_ref_id", "START_ACTION": "start_action_id",
 }

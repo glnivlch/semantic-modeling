@@ -8,7 +8,9 @@ from neo4j.exceptions import TransientError
 
 from .contract import validate_contract
 from .messages import Message, decode_message
-from .serialization import MAX_SAFE_INTEGER, GraphNode, GraphRelationship, serialize_node, serialize_relationship
+from .serialization import (
+    MAX_SAFE_INTEGER, MESSAGE_NODE_KEYS, GraphNode, GraphRelationship, serialize_node, serialize_relationship,
+)
 
 
 MAX_SNAPSHOT_ATTEMPTS = 3
@@ -88,7 +90,7 @@ def _assemble_state(nodes: list[Record], relationships: list[Record], mark: tupl
             if message["kind"] == "question":
                 _add_unique_id(object_ids, message["message_id"])
                 continue
-            stored = {key: stored[key] for key in ("msg_id", "kind", "text", "timestamp")}
+            stored = {key: stored[key] for key in MESSAGE_NODE_KEYS}
         serialized = serialize_node(label, stored)
         _add_unique_id(object_ids, serialized["id"])
         graph_nodes[node["key"]] = serialized
