@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from copy import deepcopy
 import json
+import logging
 from threading import Lock
 from typing import Protocol
 
@@ -30,6 +31,7 @@ class LanguagePort(Protocol):
 
 
 MAX_READ_ATTEMPTS = 3
+logger = logging.getLogger(__name__)
 REPAIRABLE = frozenset({
     "read_syntax", "read_semantics", "read_not_allowed", "read_invalid_params",
     "unsupported_result_type", "missing_endpoints",
@@ -276,7 +278,12 @@ class ApplicationCore:
 
         if refresh_action or (self._state is not None and
                               (pending or any(self._unconfirmed.values()) or message not in self._state["history"])):
-            self._refresh(expected=message)
+            try:
+                self._refresh(expected=message)
+            except Exception:
+                # Подтверждённое сообщение остаётся успешным даже при сбое перечитывания.
+                self._state = None
+                logger.error("Ошибка обновления снимка после подтверждённой записи.")
         if self._state is None:
             return {
                 "message": deepcopy(message),

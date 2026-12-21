@@ -3,3 +3,7 @@ pytest
 neo4j==5.28.2
 jsonschema==4.25.1
 lark==1.3.1
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx==0.29.0
+anyio==4.16.0

@@ -445,8 +445,9 @@ def test_refresh_exception_after_commit_blocks_new_input_until_bootstrap(exchang
     initial, output, after = write_setup(exchange, ports)
     graph.load_state.side_effect = [initial, RuntimeError("snapshot adapter bug"), after]
     core = ApplicationCore(graph, language)
-    with pytest.raises(RuntimeError, match="snapshot adapter bug"):
-        core.submit(exchange["inputs"]["appointment"])
+    result = core.submit(exchange["inputs"]["appointment"])
+    assert result["message"] == output["message"]
+    assert result["warning"]["code"] == "snapshot_refresh_failed"
 
     assert code(core.submit(exchange["inputs"]["question"])) == "snapshot_unavailable"
     language.interpret.assert_called_once()
