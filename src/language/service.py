@@ -1,12 +1,14 @@
 """Вызовы языковой модели по контракту обмена ревизии 2."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 import json
 
 from jsonschema import ValidationError
 
 from .client import ModelClient
+from .contract import validate_interpret_input, validate_interpret_output
 from .errors import ContextLimitExceeded, InvalidModelResponse, port_error
+from .prompts.interpret import interpret_prompt
 
 
 MODEL_TIMEOUT_SECONDS = 20
@@ -31,6 +33,17 @@ class LanguageService:
 
     def __init__(self, client: ModelClient) -> None:
         self._client = client
+
+    def interpret(self, submission: Mapping[str, object], graph: dict) -> dict:
+        """Вернуть план чтения, план записи, запрос уточнения либо PortError.
+
+        Нарушение входного контракта вызывающей стороной вызывает ValidationError
+        до обращения к модели.
+        """
+        validate_interpret_input(submission, graph)
+        return self._request(
+            interpret_prompt(), {"submission": submission, "graph": graph}, validate_interpret_output,
+        )
 
     def _request(self, system: str, payload: dict, validate: Callable[[object], None]) -> dict:
         user = _json_text(payload)
