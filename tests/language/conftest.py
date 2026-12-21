@@ -4,7 +4,7 @@ from unittest.mock import create_autospec
 
 import pytest
 
-from language.client import ModelClient
+from language import LanguageService, ModelClient
 
 
 @pytest.fixture(scope="module")
@@ -24,3 +24,8 @@ def appointment_question(exchange_examples):
 @pytest.fixture
 def client():
     return create_autospec(ModelClient, instance=True, spec_set=True)
+
+
+@pytest.fixture
+def service(client):
+    return LanguageService(client)
