@@ -1,6 +1,3 @@
-import json
-from pathlib import Path
-
 import pytest
 from jsonschema import ValidationError
 
@@ -12,20 +9,6 @@ from language.contract import (
     validate_repair_read_input,
     validate_repair_read_output,
 )
-
-
-@pytest.fixture(scope="module")
-def exchange_examples():
-    path = Path(__file__).resolve().parents[2] / "docs" / "graph-exchange-fixtures.json"
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-@pytest.fixture
-def appointment_question(exchange_examples):
-    return (
-        exchange_examples["inputs"]["question"],
-        exchange_examples["ui_responses"]["appointment"]["graph"],
-    )
 
 
 def test_interpret_accepts_read_example(exchange_examples, appointment_question):
