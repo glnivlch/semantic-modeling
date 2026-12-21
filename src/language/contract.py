@@ -22,6 +22,21 @@ def _validator(*definitions: str) -> Draft202012Validator:
     return Draft202012Validator({**_schema(), **constraint})
 
 
+def interpretation_schema_json() -> str:
+    """Выделить схему ответа interpret со всеми её ссылками из общей ревизии."""
+    schema = _schema()
+    names = (
+        "Interpretation", "ReadPlan", "InsufficientInput", "WritePlan",
+        "WriteOperation", "NodeRef", "CauseRef", "Temporal",
+    )
+    output = {
+        "$schema": schema["$schema"],
+        "$ref": "#/$defs/Interpretation",
+        "$defs": {name: schema["$defs"][name] for name in names},
+    }
+    return json.dumps(output, ensure_ascii=False, separators=(",", ":"))
+
+
 def validate_interpret_input(submission: object, graph: object) -> None:
     _validator("Submission").validate(submission)
     _validator("Snapshot").validate(graph)
